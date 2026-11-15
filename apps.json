@@ -560,6 +560,10 @@
         [
           "Will eight 24×24 panels fit on a 48×96 sheet?",
           "Eight panels fill the entire sheet by area, leaving no room for a positive-width saw kerf. They cannot all be cut at that finished size from exactly 48×96 stock. Enter your measured stock size, finished part sizes and kerf in the calculator to check a feasible layout."
+        ],
+        [
+          "How many pieces can I cut from one sheet of plywood?",
+          "Count rows and columns. Along each side of the sheet, the number of pieces is (sheet dimension + kerf) ÷ (piece dimension + kerf), rounded down. Multiply the two counts, then check whether turning some pieces 90° fills the leftover strip. A 48×96 sheet yields eight 24×24 panels only with a zero-width cut; with a 1/8-inch kerf it yields three full-size panels, or eight if each is cut slightly undersize. The pieces-per-sheet calculator on this page does the count for any sheet, piece and kerf."
         ]
       ],
       "faq_heading": "Plywood cut calculator FAQ",
@@ -572,6 +576,7 @@
         "url": "https://www.reddit.com/r/woodworking/comments/vdesw6/software_to_plan_plywood_cuts/",
         "quote": "plan the cuts onto a piece of 4x8 plywood to ensure i waste as little material as possible"
       },
+      "embed": "pieces_per_sheet",
       "quick_tool": {
         "path": "/tools/cut-list-optimizer/",
         "label": "Open the free plywood cut list calculator",

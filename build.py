@@ -21,7 +21,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-11-09"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-11-15"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -450,6 +450,7 @@ def guide_page(slug):
     related += "".join(
         f'<a href="{esc(r["path"])}"><strong class="serif">{esc(r["title"])}</strong><span>{esc(r["kind"])}</span></a>'
         for r in g.get("related_pages", []))
+    embed_html = GUIDE_EMBEDS[g["embed"]](a, g) if g.get("embed") else ""
     default_cta_h2, default_cta_body = GUIDE_CTA[g["app"]]
     cta_h2 = g.get("cta_heading", default_cta_h2)
     cta_body = g.get("cta_body", default_cta_body)
@@ -498,7 +499,7 @@ article section ul{{padding-left:22px;margin-top:16px;display:grid;gap:10px;max-
 <p class="lede">{esc(g["lede"])}</p>
 <div class="answer">{esc(g["answer"])}</div>{quick_html}
 </header>
-{howto_html}{section_html}
+{embed_html}{howto_html}{section_html}
 {field_note}
 <section><h2 class="serif">{esc(faq_heading)}</h2>{faq_html}</section>
 <aside class="app-cta">
@@ -526,6 +527,238 @@ article section ul{{padding-left:22px;margin-top:16px;display:grid;gap:10px;max-
     head = f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
     return page(g["title"], g["desc"], f"/guides/{slug}/", body, ld, head,
                 og_image=f"/og/apps-{g['app']}.png")
+
+# ------------------------------------------------- guide embed: pieces per sheet
+# One part size, one sheet: how many pieces fit. Deliberately narrower than the
+# multi-part packer in /tools/cut-list-optimizer/ so the guide answers the
+# "how many pieces from a sheet" question without duplicating the tool.
+# Kerf rule matches BOARDCUT_LOGIC_JS (splitFreeRect): a cut is needed between
+# pieces, not at the sheet edge, so n pieces of size p need n*p + (n-1)*kerf.
+# The layout is a guillotine layout: one grid, or two grids split by one
+# straight cut with the second grid rotated 90 degrees.
+PIECES_LOGIC_JS = r"""(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.PiecesPerSheet = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const EPS = 1e-9;
+  const positive = (value, label) => {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number <= 0) throw new Error(`${label} must be greater than zero.`);
+    return number;
+  };
+  // How many pieces of size `piece` fit along `space` with `kerf` between them.
+  function fitCount(space, piece, kerf) {
+    if (space + EPS < piece) return 0;
+    return Math.floor((space + kerf + EPS) / (piece + kerf));
+  }
+  function grid(x, y, pieceX, pieceY, cols, rows, kerf) {
+    const placements = [];
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        placements.push({ x: x + c * (pieceX + kerf), y: y + r * (pieceY + kerf), width: pieceX, height: pieceY });
+      }
+    }
+    return placements;
+  }
+  const swap = p => ({ x: p.y, y: p.x, width: p.height, height: p.width });
+
+  // Best layout when the split cut runs across the sheet width (rows stack along the length).
+  // The search only counts; rectangles are built once for the winner (see build()).
+  function bestAlongLength(sheetW, sheetL, pieceW, pieceL, kerf, allowRotation) {
+    let best = { count: 0 };
+    const mixed = allowRotation && pieceW !== pieceL;
+    (mixed ? [[pieceW, pieceL], [pieceL, pieceW]] : [[pieceW, pieceL]]).forEach(([across, along]) => {
+      const maxRows = fitCount(sheetL, along, kerf);
+      const cols = fitCount(sheetW, across, kerf);
+      const cols2 = mixed ? fitCount(sheetW, along, kerf) : 0;
+      for (let rows = maxRows; rows >= (mixed ? 0 : maxRows); rows -= 1) {
+        const first = rows * cols;
+        const used = first > 0 ? rows * (along + kerf) : 0;
+        const rows2 = cols2 > 0 && sheetL - used > EPS ? fitCount(sheetL - used, across, kerf) : 0;
+        const count = first + cols2 * rows2;
+        if (count > best.count) best = { count, across, along, cols, rows: first > 0 ? rows : 0, used, cols2: rows2 > 0 ? cols2 : 0, rows2 };
+      }
+    });
+    return best;
+  }
+  function build(best, kerf) {
+    if (!best.count) return { placements: [], blocks: [] };
+    const placements = grid(0, 0, best.across, best.along, best.cols, best.rows, kerf)
+      .concat(grid(0, best.used, best.along, best.across, best.cols2, best.rows2, kerf));
+    const blocks = [];
+    if (best.rows > 0) blocks.push({ cols: best.cols, rows: best.rows });
+    if (best.rows2 > 0) blocks.push({ cols: best.cols2, rows: best.rows2 });
+    return { placements, blocks };
+  }
+
+  function piecesPerSheet(input) {
+    const sheetW = positive(input.sheetWidth, "Sheet width");
+    const sheetL = positive(input.sheetLength, "Sheet length");
+    const pieceW = positive(input.pieceWidth, "Piece width");
+    const pieceL = positive(input.pieceLength, "Piece length");
+    const kerf = Number(input.kerf);
+    if (!Number.isFinite(kerf) || kerf < 0) throw new Error("Kerf cannot be negative.");
+    const allowRotation = Boolean(input.allowRotation);
+    const fits = (pieceW <= sheetW + EPS && pieceL <= sheetL + EPS) || (allowRotation && pieceL <= sheetW + EPS && pieceW <= sheetL + EPS);
+    if (!fits) throw new Error(`A ${pieceW} × ${pieceL} piece does not fit on a ${sheetW} × ${sheetL} sheet.`);
+    const a = bestAlongLength(sheetW, sheetL, pieceW, pieceL, kerf, allowRotation);
+    // Same search with the sheet transposed = split cut running along the length.
+    const t = bestAlongLength(sheetL, sheetW, pieceL, pieceW, kerf, allowRotation);
+    const transposed = t.count > a.count;
+    const count = transposed ? t.count : a.count;
+    const layout = build(transposed ? t : a, kerf);
+    if (transposed) {
+      layout.placements = layout.placements.map(swap);
+      layout.blocks = layout.blocks.map(b => ({ cols: b.rows, rows: b.cols }));
+    }
+    const pieceArea = count * pieceW * pieceL;
+    return { count, placements: layout.placements, blocks: layout.blocks,
+             yieldPercent: pieceArea / (sheetW * sheetL) * 100,
+             areaLimit: Math.floor(sheetW * sheetL / (pieceW * pieceL) + EPS) };
+  }
+  function sheetsNeeded(quantity, perSheet) {
+    const q = Math.floor(positive(quantity, "Quantity"));
+    if (!(perSheet > 0)) throw new Error("No piece fits on the sheet.");
+    return Math.ceil(q / perSheet);
+  }
+  return { piecesPerSheet, sheetsNeeded, fitCount };
+});"""
+
+def pieces_per_sheet(sheet_w, sheet_l, piece_w, piece_l, kerf, rotate=True):
+    """Python mirror of PiecesPerSheet.piecesPerSheet (count only) for the static
+    reference table. tests/pieces_per_sheet_test.mjs checks every table cell
+    against the JS, so the two cannot drift silently."""
+    eps = 1e-9
+    def fit(space, piece):
+        return 0 if space + eps < piece else int((space + kerf + eps) // (piece + kerf))
+    def along_length(sw, sl, pw, pl):
+        best = 0
+        mixed = rotate and pw != pl
+        for across, along in ([(pw, pl), (pl, pw)] if mixed else [(pw, pl)]):
+            max_rows = fit(sl, along)
+            for rows in range(max_rows, (0 if mixed else max_rows) - 1, -1):
+                cols = fit(sw, across)
+                first = rows * cols
+                used = rows * (along + kerf) if first else 0
+                rest = sl - used
+                second = fit(sw, along) * fit(rest, across) if mixed and rest > eps else 0
+                best = max(best, first + second)
+        return best
+    return max(along_length(sheet_w, sheet_l, piece_w, piece_l), along_length(sheet_l, sheet_w, piece_l, piece_w))
+
+# Common finished sizes (inches) for the static 4x8 table.
+PIECES_TABLE_SIZES = [(12, 12), (12, 24), (16, 16), (16, 24), (18, 24), (24, 24),
+                      (24, 32), (24, 48), (12, 48), (16, 48), (15, 30), (20, 28)]
+
+def pieces_embed(a, g):
+    rows = "".join(
+        f'<tr data-w="{w}" data-l="{l}"><th scope="row">{w} × {l} in</th>'
+        f'<td data-kerf="0">{pieces_per_sheet(48, 96, w, l, 0)}</td>'
+        f'<td data-kerf="0.125">{pieces_per_sheet(48, 96, w, l, 0.125)}</td></tr>'
+        for w, l in PIECES_TABLE_SIZES)
+    badge = store_badge(a["id"], a["name"], "site_guide_plywood_pieces_result")
+    return f"""
+<style>
+.pps{{background:#fff;border:1px solid var(--line);border-top:5px solid {a["accent"]};border-radius:14px;padding:clamp(18px,4vw,30px);margin-top:22px}}
+.pps-fields{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.pps-field{{display:flex;flex-direction:column;gap:6px;min-width:0}}
+.pps label{{font-weight:600;font-size:14px}}
+.pps input,.pps select,.pps button{{font:inherit}}
+.pps input[type=number],.pps select{{width:100%;min-height:46px;border:1px solid #b9b2a6;border-radius:8px;background:#fff;color:var(--ink);padding:9px 11px}}
+.pps .pps-check{{display:flex;align-items:center;gap:8px;font-weight:400;min-height:46px}}
+.pps button{{border:0;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:600;padding:12px 19px;cursor:pointer;margin-top:18px}}
+.pps-error{{color:#9b2c2c;font-size:14px;margin-top:12px;min-height:1.5em}}
+.pps-result{{margin-top:8px;background:{a["bg"]};border-radius:10px;padding:20px}}
+.pps-result strong.big{{display:block;font-family:"Newsreader",Georgia,serif;font-size:clamp(28px,6vw,42px);font-weight:500;line-height:1.1;color:{a["deep"]}}}
+.pps-result dl{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}}
+.pps-result dt{{font-size:12px;color:var(--muted)}}.pps-result dd{{font-weight:600}}
+article section .pps-result p{{margin-top:14px;font-size:14.5px;max-width:62ch}}
+#pps-svg svg{{display:block;width:100%;height:auto;max-height:420px;background:#f8f5ef;border:1px solid var(--line);margin-top:16px}}
+.pps-next{{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}}
+.pps-next a.pps-link{{font-weight:600;color:{a["accent"]}}}
+.pps-table{{border-collapse:collapse;margin-top:16px;width:100%;max-width:560px;font-size:15px}}
+.pps-table th,.pps-table td{{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right}}
+.pps-table th:first-child{{text-align:left;font-weight:600}}
+.pps-table thead th{{font-size:12px;color:var(--muted);font-weight:600}}
+@media(max-width:640px){{.pps-fields,.pps-result dl{{grid-template-columns:1fr}}}}
+</style>
+<section id="pieces-per-sheet">
+<h2 class="serif">How many pieces can you cut from a sheet of plywood?</h2>
+<p>Cutting one part size? Enter the sheet, the finished piece and the blade kerf to count how many pieces one sheet yields and how many sheets a quantity needs. For a project with several different part sizes, use the <a href="/tools/cut-list-optimizer/">cut list optimizer</a> instead.</p>
+<div class="pps">
+<div class="pps-fields">
+<div class="pps-field"><label for="pps-unit">Units</label><select id="pps-unit"><option value="in">inches</option><option value="mm">millimetres</option></select></div>
+<div class="pps-field"><label for="pps-kerf">Blade kerf (<span class="pps-u">in</span>)</label><input id="pps-kerf" type="number" min="0" step="any" inputmode="decimal" value="0.125"></div>
+<div class="pps-field"><label for="pps-sw">Sheet width (<span class="pps-u">in</span>)</label><input id="pps-sw" type="number" min="0.001" step="any" inputmode="decimal" value="48"></div>
+<div class="pps-field"><label for="pps-sl">Sheet length (<span class="pps-u">in</span>)</label><input id="pps-sl" type="number" min="0.001" step="any" inputmode="decimal" value="96"></div>
+<div class="pps-field"><label for="pps-pw">Piece width (<span class="pps-u">in</span>)</label><input id="pps-pw" type="number" min="0.001" step="any" inputmode="decimal" value="16"></div>
+<div class="pps-field"><label for="pps-pl">Piece length (<span class="pps-u">in</span>)</label><input id="pps-pl" type="number" min="0.001" step="any" inputmode="decimal" value="24"></div>
+<div class="pps-field"><label for="pps-qty">Pieces needed (optional)</label><input id="pps-qty" type="number" min="1" step="1" inputmode="numeric" value="20"></div>
+<div class="pps-field"><label for="pps-rot">Rotation</label><label class="pps-check"><input type="checkbox" id="pps-rot" checked> Pieces may turn 90° (no grain lock)</label></div>
+</div>
+<button id="pps-calc" type="button">Count pieces</button>
+<p id="pps-error" class="pps-error" role="alert"></p>
+<div id="pps-result" class="pps-result" aria-live="polite" hidden>
+<span class="eyebrow">Pieces per sheet</span><strong class="big" id="pps-count">0</strong>
+<dl><div><dt>Sheets for your quantity</dt><dd id="pps-sheets">—</dd></div><div><dt>Yield</dt><dd id="pps-yield">0%</dd></div><div><dt>Layout</dt><dd id="pps-layout">—</dd></div></dl>
+<p id="pps-note"></p>
+<div id="pps-svg"></div>
+<div class="pps-next"><a class="pps-link" href="/tools/cut-list-optimizer/">Several part sizes? Open the cut list optimizer</a>{badge}</div>
+</div>
+</div>
+<h3 class="serif" style="margin-top:34px;font-size:22px">Pieces from a 4×8 sheet (48 × 96 in)</h3>
+<p>Counts for one full sheet with rotation allowed. The kerf column assumes a 1/8-inch blade and full-size finished pieces; sizes that divide the sheet exactly lose a row or a column as soon as the cut has width.</p>
+<table class="pps-table" id="pps-table"><thead><tr><th scope="col">Finished piece</th><th scope="col">No kerf</th><th scope="col">1/8 in kerf</th></tr></thead><tbody>{rows}</tbody></table>
+<script id="pps-logic">{PIECES_LOGIC_JS}</script>
+<script>
+(()=>{{
+"use strict";
+const $=id=>document.getElementById(id);
+const dims=["pps-sw","pps-sl","pps-pw","pps-pl","pps-kerf"];
+const fmt=n=>String(Math.round(n*1000)/1000);
+let unit="in";
+$("pps-unit").addEventListener("change",e=>{{
+ const next=e.target.value; if(next===unit) return;
+ const f=next==="mm"?25.4:1/25.4;
+ dims.forEach(id=>{{const v=Number($(id).value); if(Number.isFinite(v)&&$(id).value!=="") $(id).value=next==="mm"?String(Math.round(v*f*10)/10):fmt(v*f)}});
+ unit=next; document.querySelectorAll(".pps-u").forEach(s=>{{s.textContent=unit}}); run();
+}});
+function draw(sw,sl,placements){{
+ const landscape=sl>=sw, W=landscape?sl:sw, H=landscape?sw:sl;
+ const rects=placements.map(p=>landscape?{{x:p.y,y:p.x,w:p.height,h:p.width}}:{{x:p.x,y:p.y,w:p.width,h:p.height}});
+ const sw1=Math.max(W,H)/400;
+ return `<svg viewBox="0 0 ${{W}} ${{H}}" role="img" aria-label="Sheet layout with ${{placements.length}} pieces">`+
+  rects.map(r=>`<rect x="${{r.x}}" y="${{r.y}}" width="${{r.w}}" height="${{r.h}}" fill="{a["bg"]}" stroke="{a["deep"]}" stroke-width="${{sw1}}"/>`).join("")+`</svg>`;
+}}
+function run(){{
+ const err=$("pps-error"), out=$("pps-result"); err.textContent=""; out.hidden=true;
+ try{{
+  const input={{sheetWidth:$("pps-sw").value,sheetLength:$("pps-sl").value,pieceWidth:$("pps-pw").value,pieceLength:$("pps-pl").value,kerf:$("pps-kerf").value,allowRotation:$("pps-rot").checked}};
+  const r=PiecesPerSheet.piecesPerSheet(input);
+  const zero=PiecesPerSheet.piecesPerSheet(Object.assign({{}},input,{{kerf:0}}));
+  $("pps-count").textContent=`${{r.count}} ${{r.count===1?"piece":"pieces"}}`;
+  const qty=$("pps-qty").value;
+  $("pps-sheets").textContent=qty!==""&&Number(qty)>=1?`${{PiecesPerSheet.sheetsNeeded(qty,r.count)}} for ${{Math.floor(Number(qty))}}`:"—";
+  $("pps-yield").textContent=`${{r.yieldPercent.toFixed(1)}}%`;
+  $("pps-layout").textContent=r.blocks.map(b=>`${{b.cols}} × ${{b.rows}}`).join(" + ");
+  $("pps-note").textContent=zero.count>r.count
+   ?`With a zero-width cut ${{zero.count}} would fit; the ${{$("pps-kerf").value}} ${{unit}} kerf costs ${{zero.count-r.count}}. If slightly undersize pieces are acceptable, reduce the piece size by the kerf and count again.`
+   :`Straight through-cuts only. Check the count against your actual sheet before buying; a damaged edge or squaring trim reduces the usable size.`;
+  $("pps-svg").innerHTML=r.count<=2000?draw(Number(input.sheetWidth),Number(input.sheetLength),r.placements):"";
+  out.hidden=false;
+ }}catch(e){{err.textContent=e.message}}
+}}
+$("pps-calc").addEventListener("click",run);
+dims.concat(["pps-qty"]).forEach(id=>$(id).addEventListener("input",run));
+$("pps-rot").addEventListener("change",run);
+run();
+}})();
+</script>
+</section>"""
+
+GUIDE_EMBEDS = {"pieces_per_sheet": pieces_embed}
 
 # -------------------------------------------------------------- template pages
 def tpl_preview_table(t, accent):
