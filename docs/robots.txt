@@ -39,3 +39,4 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://softgrove.github.io/sitemap.xml
+Sitemap: https://softgrove.github.io/sitemap.txt

@@ -2985,6 +2985,7 @@ def robots():
     for b in bots:
         lines += [f"User-agent: {b}", "Allow: /", ""]
     lines.append(f"Sitemap: {ORIGIN}/sitemap.xml")
+    lines.append(f"Sitemap: {ORIGIN}/sitemap.txt")
     return "\n".join(lines) + "\n"
 
 def llms_txt(paths):
@@ -3124,6 +3125,8 @@ def main():
     (OUT / "robots.txt").write_text(robots())
     (OUT / "llms.txt").write_text(llms_txt(pages))
     (OUT / "sitemap.xml").write_text(sitemap({p: c for p, c in pages.items() if p != "/404.html"}))
+    # plain-text twin: Search Console reports "couldn't fetch" for the XML since 2026-10-09
+    (OUT / "sitemap.txt").write_text("".join(f"{ORIGIN}{p}\n" for p in pages if p != "/404.html"))
     (OUT / "favicon.svg").write_text(FAVICON)
     (OUT / ".nojekyll").write_text("")
     # IndexNow key file (L4) — must be live at https://softgrove.github.io/<key>.txt
