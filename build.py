@@ -13,7 +13,7 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 - llms.txt for answer engines; answer-first blocks on template pages
 - OG images are PNG (SVG breaks X/Slack unfurls)
 """
-import json, re, hashlib, datetime, pathlib, html as htmlmod
+import sys, json, re, hashlib, datetime, pathlib, html as htmlmod
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
@@ -21,7 +21,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-11-15"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-12-10"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -117,7 +117,7 @@ def store_badge(app_id, name, ct=None):
             f'aria-label="Download {esc(name)} on the App Store">{APPLE_SVG}'
             f'<span><small>Download on the</small>App Store</span></a>')
 
-def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None):
+def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None, lang="en"):
     canon = ORIGIN + path
     is404 = path == "/404.html"
     og_slug = ("home" if is404 else path.strip("/").replace("/", "-")) or "home"
@@ -127,7 +127,7 @@ def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None):
         ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False)
     og_image_url = ORIGIN + (og_image or f"/og/{og_slug}.png")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1573,7 +1573,8 @@ run();
 <section><h2>How the cut sheet is built</h2><p>The cut list optimizer runs the same guillotine packer as the Boardcut web calculators. It sorts the parts four ways (by area, longest side, height and width), scores each candidate position four ways (remaining area, short-side fit, long-side fit and bottom-left) and splits the leftover rectangle three ways (larger piece first, vertical first, horizontal first). That is 48 layouts per run; the one that uses the fewest sheets wins, and on a tie the one that leaves the largest offcut on the last sheet.</p><p>Every placement reserves one blade kerf between neighbours and can be reached by straight, edge-to-edge cuts. This is a practical heuristic search, not a proof of the global optimum: a layout outside those 48 may still save a sheet. Use the diagram as a planning aid, not as a substitute for measuring the real stock and checking a safe, workable cut sequence.</p></section>
 <section><h2>Read sheet count, parts and yield</h2><p><strong>Sheets used</strong> is the number of sheets opened by the layout. <strong>Parts</strong> must match the total quantity in the source cutlist. <strong>Yield</strong> is part area divided by the area of every sheet used; it does not credit reusable offcuts or prove that the sequence suits your saw. Each sheet shows how much of its area is used, and the drawing labels each part and its dimensions so you can trace the result back to the list.</p><p>Before making board cuts, check every part name, dimension and quantity, then inspect the sheet size and each tight row. Confirm grain direction outside this tool and plan how the material will be supported through the cuts. For a paper handoff, use the <a href="/templates/woodworking-cut-list/">free woodworking cut list template</a> or the <a href="/templates/plywood-cutting-diagram/">plywood cutting diagram worksheet</a>; for a fuller waste review, use the <a href="/guides/how-to-minimize-plywood-waste/">plywood waste guide</a>.</p></section>
 <section><h2>When to continue in Boardcut</h2><p>The web cut list optimiser is for a quick diagram from one sheet size, in millimetres or inches, with no part limit. Boardcut uses the same part, sheet and kerf concepts, then adds grain-direction locks, edge trim, a minimum offcut size, alternate layouts, material cost and numbered cut steps linked to the diagram. It works fully offline and can share a sheet image without a paid unlock.</p><p>Boardcut Pro adds vector PDF plans, CSV export and saving usable offcuts as stock. Those paid features do not change the free planning limit: the optimizer, diagram and ordered cut steps remain available for projects of any size. See the <a href="/guides/cabinet-cut-list-template/">cabinet cut list guide</a> for the fields to prepare before moving a larger project into the app.</p></section>
-<section><h2>Cut list optimizer FAQ</h2>{faq_html}</section>'''
+<section><h2>Cut list optimizer FAQ</h2>{faq_html}</section>
+<p class="fine">Also in <a lang="pt-BR" hreflang="pt-BR" href="/pt-br/plano-de-corte-mdf/">português (plano de corte de MDF)</a> · <a lang="es" hreflang="es" href="/es/optimizador-de-cortes/">español (optimizador de cortes)</a></p>'''
     description = "Free cut list optimizer and plywood cut calculator. Enter sheet, parts and kerf in mm or inches for a cutting diagram, sheet count and yield. No part limit."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebApplication", "name": "Cut List Optimizer — Plywood Cut Calculator",
@@ -1588,7 +1589,8 @@ run();
     h1 = "Free Cut List Optimizer & Plywood Cut Calculator"
     cta_body = ("Boardcut for iPhone keeps the same sheet, part and kerf workflow, then adds grain-direction locks, edge trim, alternate layouts, material cost and numbered cut steps. Planning works offline and sheet-image sharing is free; Pro adds vector PDF and CSV export plus saved offcuts.")
     body = tool_shell("boardcut", "Free woodworking tool", h1, "Turn your cutlist into a cut sheet for plywood and board cuts. This free cut list optimizer (optimiser) takes a sheet size, part dimensions and blade kerf in millimetres or inches and generates a kerf-aware cutting diagram with yield and sheets used. No part limit.", calculator, below, "site_cut_list_optimizer", "Continue the cut list in Boardcut", cta_body)
-    return page("Cut List Optimizer — Free Plywood Cut Calculator (mm & in)", description, "/tools/cut-list-optimizer/", body, ld, f'<meta name="apple-itunes-app" content="app-id={a["id"]}">', "/og/tools-cut-list-optimizer.png")
+    import i18n_cutplan  # pt-BR / es versions of this tool (2026-12-09); reciprocal hreflang
+    return page("Cut List Optimizer — Free Plywood Cut Calculator (mm & in)", description, "/tools/cut-list-optimizer/", body, ld, i18n_cutplan.hreflang_links(ORIGIN) + f'<meta name="apple-itunes-app" content="app-id={a["id"]}">', "/og/tools-cut-list-optimizer.png")
 
 # ---------------------------------------------------- free tools, batch 2 (2026-09-17)
 # One page per app that had no acquisition page. Each calculator mirrors the
@@ -3107,6 +3109,8 @@ def main():
              "/tools/wallpaper-roll-calculator/": wallpaper_roll_tool(),
              "/tools/dough-temperature-calculator/": dough_temp_tool(),
              "/tools/bee-syrup-calculator/": bee_syrup_tool()}
+    import i18n_cutplan
+    pages.update(i18n_cutplan.pages(sys.modules[__name__]))
     pages["/projects/"] = projects_hub()
     for project in FURNITURE["projects"]:
         pages[f'/projects/{project["slug"]}/'] = project_page(project)

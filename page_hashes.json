@@ -16,8 +16,8 @@
   "lastmod": "2026-09-18"
  },
  "/tools/cut-list-optimizer/": {
-  "hash": "56c83c232b1b28f0",
-  "lastmod": "2026-11-09"
+  "hash": "77a6a33090dbef8a",
+  "lastmod": "2026-12-10"
  },
  "/tools/": {
   "hash": "013878004a7299da",
@@ -83,6 +83,14 @@
   "hash": "0c2201a87cbb9efc",
   "lastmod": "2026-09-18"
  },
+ "/pt-br/plano-de-corte-mdf/": {
+  "hash": "9d855903b7e16e31",
+  "lastmod": "2026-12-10"
+ },
+ "/es/optimizador-de-cortes/": {
+  "hash": "b20f44d94b60ced7",
+  "lastmod": "2026-12-10"
+ },
  "/projects/": {
   "hash": "4125f92c233b23d0",
   "lastmod": "2026-11-09"
@@ -128,44 +136,44 @@
   "lastmod": "2026-11-09"
  },
  "/apps/skinote/": {
-  "hash": "58e217d1130ac948",
-  "lastmod": "2026-09-18"
+  "hash": "2c26fa89d2336c93",
+  "lastmod": "2026-11-15"
  },
  "/apps/settura/": {
-  "hash": "6cec2b2e6d20384c",
-  "lastmod": "2026-09-18"
+  "hash": "54de70c69e170267",
+  "lastmod": "2026-11-15"
  },
  "/apps/refluxlog/": {
-  "hash": "5862f74c5d24b108",
-  "lastmod": "2026-09-18"
+  "hash": "bb7ccef9c1fbbee2",
+  "lastmod": "2026-11-15"
  },
  "/apps/goutlog/": {
-  "hash": "b5da211e0be3adf2",
-  "lastmod": "2026-09-18"
+  "hash": "fad9cddea889c028",
+  "lastmod": "2026-11-15"
  },
  "/apps/nervelog/": {
-  "hash": "b0613a3e950b78ff",
-  "lastmod": "2026-09-18"
+  "hash": "5a98955d61d15b18",
+  "lastmod": "2026-11-15"
  },
  "/apps/pawlog/": {
-  "hash": "853246faeb13e3f9",
-  "lastmod": "2026-09-18"
+  "hash": "0088a6c27bfda336",
+  "lastmod": "2026-11-15"
  },
  "/apps/plantlog/": {
-  "hash": "00a7ba96c59e40c7",
-  "lastmod": "2026-09-18"
+  "hash": "3aef7d233f21601e",
+  "lastmod": "2026-11-15"
  },
  "/apps/motorlog/": {
-  "hash": "d0e6d8f102b0b5d1",
-  "lastmod": "2026-09-18"
+  "hash": "9fafb98da6028dbf",
+  "lastmod": "2026-11-15"
  },
  "/apps/readlog/": {
-  "hash": "05c9bfcb5a97535b",
-  "lastmod": "2026-09-18"
+  "hash": "9b9aa6e638d918dd",
+  "lastmod": "2026-11-15"
  },
  "/apps/coralog/": {
-  "hash": "fd01b4d8d3eec107",
-  "lastmod": "2026-09-18"
+  "hash": "0531caa5abb14fc6",
+  "lastmod": "2026-11-15"
  },
  "/apps/boardcut/": {
   "hash": "9410af90b24b6f51",
