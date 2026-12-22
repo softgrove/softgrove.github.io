@@ -14,7 +14,6 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 - OG images are PNG (SVG breaks X/Slack unfurls)
 """
 import sys, json, re, hashlib, datetime, pathlib, html as htmlmod
-import visit_summary
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
@@ -22,7 +21,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-12-21"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-12-10"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -118,7 +117,7 @@ def store_badge(app_id, name, ct=None):
             f'aria-label="Download {esc(name)} on the App Store">{APPLE_SVG}'
             f'<span><small>Download on the</small>App Store</span></a>')
 
-def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None, lang="en", font=FONT):
+def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None, lang="en"):
     canon = ORIGIN + path
     is404 = path == "/404.html"
     og_slug = ("home" if is404 else path.strip("/").replace("/", "-")) or "home"
@@ -142,7 +141,7 @@ def page(title, desc, path, body, jsonld=None, extra_head="", og_image=None, lan
 <meta property="og:image" content="{og_image_url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{font}{extra_head}
+{FONT}{extra_head}
 <style>{CSS}</style>
 {ld}
 </head>
@@ -306,9 +305,6 @@ def app_page(key):
         t = DATA["templates"][a["template"]]
         tpl_html = (f'<p class="tpl-link">Prefer paper? <a href="/templates/{a["template"]}/">{esc(t["h1"])}</a> — '
                     f'the same log as a free printable sheet.</p>')
-    if key == "skinote":
-        tpl_html += (f'<p class="tpl-link">Seeing your dermatologist? '
-                     f'<a href="/templates/{visit_summary.SLUG}/">{visit_summary.LINK}</a></p>')
     guide_cards = "".join(
         f'<a class="guide-card" href="/guides/{slug}/"><span class="eyebrow">{esc(g["keyword"])}</span>'
         f'<strong class="serif">{esc(g["h1"])}</strong><span>{esc(g["desc"])}</span></a>'
@@ -797,8 +793,7 @@ def template_extras(t):
 def template_related(slug, app_key):
     """Internal links: sibling templates, web tools and guides from the same app, plus the hub."""
     a = DATA["apps"][app_key]
-    cards = [(f"/templates/{s}/", DATA["templates"][s]["h1"].replace("Free Printable ", "").replace(" (PDF)", ""),
-              visit_summary.LINK if s == visit_summary.SLUG and slug in visit_summary.SOURCES else "Free printable PDF")
+    cards = [(f"/templates/{s}/", DATA["templates"][s]["h1"].replace("Free Printable ", "").replace(" (PDF)", ""), "Free printable PDF")
              for s in DATA["templates"] if s != slug and DATA["templates"][s]["app"] == app_key]
     cards += [(p, title, "Free web tool") for p, title, _, k in TOOLS_INDEX if k == app_key]
     cards += [(f"/guides/{s}/", g["h1"], "Guide") for s, g in DATA.get("guides", {}).items() if g["app"] == app_key]
@@ -818,22 +813,6 @@ def template_page(slug):
     faq_heading = t.get("faq_heading", "Questions")
     cta_heading = t.get("cta_heading", "Want the log to analyze itself?")
     cta_body = t.get("cta_body", f'{a["name"]} for iPhone tracks the same things in seconds and shows you the patterns — free core, no account, and everything stays on your device.')
-    head = f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
-    font = FONT
-    if slug == visit_summary.SLUG:
-        ct = "sk1825_visit_summary"
-        intro = visit_summary.render(t, pdf)
-        font = ""  # Keep third-party requests off the page where people enter health notes.
-        head = '<script src="/assets/visit-summary.js" defer></script>'
-    else:
-        intro = f"""<div class="tp-hero">
-<p class="eyebrow">Free template · PDF · US Letter</p>
-<h1 class="serif">{esc(t["h1"])}</h1>
-<div class="answer">{esc(t["answer"])}</div>
-<div class="dl"><a class="btn" href="{pdf}" download>Download the PDF — free</a>
-<span class="meta">No sign-up. No email. Print and go.</span></div>
-</div>
-{tpl_preview_table(t, a["accent"])}"""
     body = f"""
 <style>
 main.wrap{{max-width:780px}}
@@ -872,7 +851,14 @@ ol.howto{{padding-left:22px;display:grid;gap:12px;font-size:16.5px;max-width:62c
 .related span{{font-size:12px;color:var(--muted)}}
 </style>
 <main class="wrap">
-{intro}
+<div class="tp-hero">
+<p class="eyebrow">Free template · PDF · US Letter</p>
+<h1 class="serif">{esc(t["h1"])}</h1>
+<div class="answer">{esc(t["answer"])}</div>
+<div class="dl"><a class="btn" href="{pdf}" download>Download the PDF — free</a>
+<span class="meta">No sign-up. No email. Print and go.</span></div>
+</div>
+{tpl_preview_table(t, a["accent"])}
 {extra}
 <h2 class="sec serif">How to use this sheet</h2>
 <ol class="howto">{steps}</ol>
@@ -885,9 +871,8 @@ ol.howto{{padding-left:22px;display:grid;gap:12px;font-size:16.5px;max-width:62c
 </div>
 {related}
 </main>"""
-    heading = t.get("web_heading", t["h1"])
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "HowTo", "name": heading,
+        {"@type": "HowTo", "name": t["h1"],
          "description": t["desc"],
          "step": [{"@type": "HowToStep", "name": n, "text": s}
                   for n, s in zip(t["howto_names"], t["howto"])]},
@@ -897,8 +882,9 @@ ol.howto{{padding-left:22px;display:grid;gap:12px;font-size:16.5px;max-width:62c
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Softgrove", "item": ORIGIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Free templates", "item": ORIGIN + "/templates/"},
-            {"@type": "ListItem", "position": 3, "name": heading}]}]}
-    return page(t["title"], t["desc"], f"/templates/{slug}/", body, ld, head, font=font)
+            {"@type": "ListItem", "position": 3, "name": t["h1"]}]}]}
+    head = f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
+    return page(t["title"], t["desc"], f"/templates/{slug}/", body, ld, head)
 
 # --------------------------------------------------------------- free tools
 def tool_shell(app_key, eyebrow, h1, lede, calculator, below, ct=None, cta_heading=None, cta_body=None):

@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "27b524300f7232ea",
-  "lastmod": "2026-12-21"
+  "hash": "305843e9ec92abd9",
+  "lastmod": "2026-11-02"
  },
  "/templates/": {
-  "hash": "8111c9f10856e9a3",
-  "lastmod": "2026-12-21"
+  "hash": "563fa533b4c883d1",
+  "lastmod": "2026-11-02"
  },
  "/tools/reciprocity-calculator/": {
   "hash": "844db9d9e5a2458b",
@@ -136,8 +136,8 @@
   "lastmod": "2026-11-09"
  },
  "/apps/skinote/": {
-  "hash": "10fa91481fbd3660",
-  "lastmod": "2026-12-21"
+  "hash": "2c26fa89d2336c93",
+  "lastmod": "2026-11-15"
  },
  "/apps/settura/": {
   "hash": "54de70c69e170267",
@@ -192,8 +192,8 @@
   "lastmod": "2026-09-18"
  },
  "/templates/eczema-tracker-printable/": {
-  "hash": "5bffecdf969d7922",
-  "lastmod": "2026-12-21"
+  "hash": "c6a6567ce49fc77c",
+  "lastmod": "2026-10-22"
  },
  "/templates/car-maintenance-log-template/": {
   "hash": "dc17cf46cc198ea5",
@@ -204,12 +204,12 @@
   "lastmod": "2026-10-22"
  },
  "/templates/eczema-food-trigger-diary/": {
-  "hash": "90ba8b4bb82f2383",
-  "lastmod": "2026-12-21"
+  "hash": "5f6923480573bdb2",
+  "lastmod": "2026-10-22"
  },
  "/templates/dermatologist-visit-summary-sheet/": {
-  "hash": "615db2499e890d49",
-  "lastmod": "2026-12-21"
+  "hash": "ad69a982bcd62291",
+  "lastmod": "2026-10-22"
  },
  "/templates/uric-acid-tracking-log/": {
   "hash": "a7704dfda6360919",
@@ -348,8 +348,8 @@
   "lastmod": "2026-10-22"
  },
  "/templates/eczema-itch-diary/": {
-  "hash": "35a5a60a57588136",
-  "lastmod": "2026-12-21"
+  "hash": "ca81e245f7beb30d",
+  "lastmod": "2026-10-22"
  },
  "/templates/gout-medication-log/": {
   "hash": "bb323836df234715",

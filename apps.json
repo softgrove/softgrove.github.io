@@ -1651,37 +1651,45 @@
     "dermatologist-visit-summary-sheet": {
       "app": "skinote",
       "h1": "Free Printable Dermatologist Visit Summary Sheet",
-      "title": "Dermatologist Visit Summary — Fill In & Print Free",
-      "desc": "Prepare your dermatologist appointment notes online. Fill in symptoms, products and questions, then print or save a free PDF. No sign-up.",
-      "answer": "Fill in any of the four sections, then preview and print your notes or save them as a PDF.",
+      "title": "Free Printable Dermatologist Visit Summary Sheet (PDF)",
+      "desc": "A free one-page dermatologist visit prep sheet. Summarize recent flares, current treatments, questions, and photos — walk into your appointment with a concrete record instead of a blank memory.",
+      "answer": "This is a free, one-page printable summary sheet to bring to a dermatology appointment. Fill in the last 4–8 weeks: flare frequency and severity, current treatments and how they're working, new triggers you've noticed, and the top three questions you want to ask. Not medical advice — a communication aid for your visit.",
       "columns": [
         "Section",
         "What to fill in",
         "Space"
       ],
       "howto": [
-        "Describe the time period and any changes you noticed. List what you’re using and what you’d like to ask. Leave space for anything you want to write by hand.",
-        "Choose “Preview summary” to review your notes. Select “Edit entries” to make changes.",
-        "Choose “Print or save as PDF” to open your device’s print dialog. Select a printer or a PDF option if available."
+        "Print the PDF a day or two before your appointment.",
+        "Fill in the recent-flares summary: how often, how severe (0–10), where on the body.",
+        "List current treatments (topicals, orals, phototherapy) and whether they've helped, done nothing, or made things worse.",
+        "Note any new triggers you've observed and any photos or videos you'd like the doctor to see on your phone.",
+        "Write your top three questions at the bottom — you're much more likely to actually ask them if they're on paper."
       ],
       "faq": [
         [
-          "Can I print a blank sheet?",
-          "Yes. Preview and print with all four sections empty, or download the blank PDF. Both are free."
+          "Is this sheet really free?",
+          "Yes. The PDF is free to download and print — no sign-up, no email."
         ],
         [
-          "Can I come back to my notes later?",
-          "This page doesn’t send or save your entries. Print or save a PDF before leaving. “Clear entries” removes your notes from this page, but keeps any copies you’ve saved."
+          "Why bring a summary sheet at all?",
+          "Appointments are short. A one-page summary lets your dermatologist see the last few weeks at a glance instead of relying on your recall in the exam room."
         ],
         [
-          "Do I need the app?",
-          "No. You can prepare and print your notes here without an account or an app."
+          "What if I don't have a treatment list yet?",
+          "Fill in what you're currently using — over-the-counter creams count. The point is a shared starting point, not a complete medical record."
+        ],
+        [
+          "Is there an app version?",
+          "Yes — Skinote for iPhone keeps a running eczema log with photos and can export a dated PDF summary for your appointment. Core is free, no account needed, data stays on your device."
         ]
       ],
       "howto_names": [
-        "Add your notes",
-        "Preview your summary",
-        "Print or save as PDF"
+        "Print before your visit",
+        "Summarize recent flares",
+        "List current treatments",
+        "Note new triggers and photos",
+        "Write your top three questions"
       ],
       "col_widths": [
         18,
@@ -1691,10 +1699,7 @@
       "pdf_fields": [
         "Name",
         "Appointment date"
-      ],
-      "web_heading": "Prepare your dermatology visit",
-      "cta_heading": "Keep a dated log on your iPhone",
-      "cta_body": "This free sheet uses notes you enter here. Skinote Premium builds a PDF report from your eczema log. Core logging is free. See current options in the app."
+      ]
     },
     "uric-acid-tracking-log": {
       "app": "goutlog",
