@@ -13,7 +13,7 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 - llms.txt for answer engines; answer-first blocks on template pages
 - OG images are PNG (SVG breaks X/Slack unfurls)
 """
-import sys, json, re, hashlib, datetime, pathlib, html as htmlmod
+import sys, json, re, hashlib, datetime, pathlib, shutil, html as htmlmod
 import visit_summary
 
 ROOT = pathlib.Path(__file__).parent
@@ -22,7 +22,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-12-21"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-12-22"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -260,9 +260,17 @@ h2.sec{{font-size:32px;margin-top:8px}}
 def app_page(key):
     a = DATA["apps"][key]; d = DESCS[a["asc"]]; p = PARSED[a["asc"]]
     name, sub = a["name"], d["subtitle"]
+    shot_ext = a.get("shotExt", "jpg")
+    shot_alts = a.get("shotAlts", [f"{name} for iPhone — home screen", f"{name} for iPhone — logging", f"{name} for iPhone — insights and reports"])
     feats = "".join(f'<li><span class="fm" style="background:{a["accent"]}"></span>{esc(f)}</li>' for f in p["feats"])
     pricing = a.get("pricing")
-    if pricing and "weekly" in pricing:
+    if key == "pinweave":
+        price_html = ('<div class="price"><div><strong>Free</strong>'
+                      '<p>Convert photos, use every preview, see the materials list, and follow steps 1–50 of the guide.</p></div>'
+                      '<div><strong>Pinweave Pro — one-time purchase</strong>'
+                      '<p>Unlock every step after 50 and real-size PDF templates on A4 or Letter paper. No subscription.</p></div></div>')
+        price_note = "Free conversion, previews, materials, and steps 1–50; a one-time Pro purchase unlocks later steps and real-size PDF templates"
+    elif pricing and "weekly" in pricing:
         price_html = ('<div class="price"><div><strong>Free — no piece limit</strong>'
                       '<p>Plan any size project free: the optimizer, the cut diagram, the ordered cut steps, and sheet-image sharing. No account, no trial clock.</p></div>'
                       f'<div><strong>Pro — {esc(pricing["weekly"])} or {esc(pricing["lifetime"])} lifetime</strong>'
@@ -290,6 +298,12 @@ def app_page(key):
              f"On your iPhone. {name} never uploads what you record, and never shares or sells your data — there is no account and no cloud backend. Some apps send anonymous usage counts (no identifiers) so we can see which features get used; each app's privacy policy spells out exactly what, if anything, is sent."),
             (f"Does {name} require an account?",
              "No. You can start logging the moment the app opens — there is no sign-up, no email, and nothing to create.")]
+    if key == "pinweave":
+        faqs = [
+            ("Is Pinweave free?", "Converting photos, every preview, the materials list, and steps 1–50 of the guide are free. A one-time Pinweave Pro purchase unlocks every step after 50 and the real-size PDF."),
+            ("Does Pinweave upload my photo?", "No. Conversion runs on your iPhone, and your photo is not uploaded."),
+            ("Does Pinweave require an account?", "No. Your projects stay on your device."),
+        ]
     if a["category"] == "HealthApplication" and p["disc"]:
         faqs.append((f"Does {name} give medical advice?",
                      f"No. {p['disc']}"))
@@ -297,7 +311,7 @@ def app_page(key):
     built = lambda k: DATA["apps"][k]["asc"] in DESCS  # only link apps that have a built /apps/<k>/ page
     sibs = [k for sh in DATA["shelves"] for k in sh["apps"] if k != key and built(k)][:20]
     same_shelf = next(sh["apps"] for sh in DATA["shelves"] if key in sh["apps"])
-    picks = [k for k in same_shelf if k != key and built(k)][:3] or sibs[:3]
+    picks = [k for k in same_shelf if k != key and built(k) and (key == "pinweave" or k != "pinweave")][:3] or sibs[:3]
     sib_html = "".join(
         f'<a class="sib" href="/apps/{k}/"><span class="chip" style="background:{DATA["apps"][k].get("spine_bg", DATA["apps"][k]["accent"])}"></span>'
         f'<strong>{esc(DATA["apps"][k]["name"])}</strong><span>{esc(DATA["apps"][k]["catLabel"])}</span></a>' for k in picks)
@@ -309,6 +323,9 @@ def app_page(key):
     if key == "skinote":
         tpl_html += (f'<p class="tpl-link">Seeing your dermatologist? '
                      f'<a href="/templates/{visit_summary.SLUG}/">{visit_summary.LINK}</a></p>')
+    if key == "pinweave":
+        tpl_html += ('<p class="tpl-link">Try it first: '
+                     '<a href="/tools/string-art-generator/">free string art generator in your browser</a>.</p>')
     guide_cards = "".join(
         f'<a class="guide-card" href="/guides/{slug}/"><span class="eyebrow">{esc(g["keyword"])}</span>'
         f'<strong class="serif">{esc(g["h1"])}</strong><span>{esc(g["desc"])}</span></a>'
@@ -322,6 +339,12 @@ def app_page(key):
 .guide-card strong{{font-size:20px;font-weight:500;line-height:1.22}}
 .guide-card>span:last-child{{font-size:14px;color:var(--muted)}}
 ''' if guide_cards else "")
+    pinweave_a11y_css = ('''
+.band .eyebrow,.badge-store small{font-size:12px}
+.mast .wordmark,.mast nav a,footer a,details summary{display:inline-flex;align-items:center;min-height:44px}
+.mast nav a{min-width:44px}.mast .wordmark b{color:#2f6f6e}
+details summary{width:100%}
+''' if key == "pinweave" else "")
     body = f"""
 <style>
 .band{{background:{a["bg"]};border-bottom:1px solid var(--line)}}
@@ -355,7 +378,7 @@ ul.feats li{{display:flex;gap:13px;align-items:baseline;font-size:16.5px;max-wid
 .sib span:last-child{{font-size:13px;color:var(--muted)}}
 .tpl-link{{margin-top:26px;font-size:15.5px}}
 .tpl-link a{{color:{a["accent"]};font-weight:600}}
-{guide_css}</style>
+{guide_css}{pinweave_a11y_css}</style>
 <div class="band"><div class="wrap">
 <p class="eyebrow">{esc(a["catLabel"])} · iPhone</p>
 <h1 class="serif">{esc(name)}</h1>
@@ -364,18 +387,18 @@ ul.feats li{{display:flex;gap:13px;align-items:baseline;font-size:16.5px;max-wid
 <div class="cta">{store_badge(a["id"], name)}</div>
 </div></div>
 <div class="shots">
-<img src="/img/{key}/01.jpg" width="520" height="1130" alt="{esc(name)} for iPhone — home screen" fetchpriority="high">
-<img src="/img/{key}/02.jpg" width="520" height="1130" alt="{esc(name)} for iPhone — logging" loading="lazy">
-<img src="/img/{key}/03.jpg" width="520" height="1130" alt="{esc(name)} for iPhone — insights and reports" loading="lazy">
+<img src="/img/{key}/01.{shot_ext}" width="520" height="1130" alt="{esc(shot_alts[0])}" fetchpriority="high">
+<img src="/img/{key}/02.{shot_ext}" width="520" height="1130" alt="{esc(shot_alts[1])}" loading="lazy">
+<img src="/img/{key}/03.{shot_ext}" width="520" height="1130" alt="{esc(shot_alts[2])}" loading="lazy">
 </div>
 <main class="wrap">
-<h2 class="sec serif">What you can track</h2>
+<h2 class="sec serif">{esc(a.get("featuresLabel", "What you can track"))}</h2>
 <ul class="feats">{feats}</ul>
 {tpl_html}
 <h2 class="sec serif">Pricing, plainly</h2>
 {price_html}
 <h2 class="sec serif">Private by design</h2>
-<div class="privacy">Everything you record stays on your device. {esc(name)} never uploads what you record, and never shares or sells your data. No account needed — delete the app and your entries are gone. Anything the app does send (some apps report anonymous usage counts, with no identifiers) is listed plainly in its privacy policy.</div>
+<div class="privacy">{esc(a.get("privacyText", f"Everything you record stays on your device. {name} never uploads what you record, and never shares or sells your data. No account needed — delete the app and your entries are gone. Anything the app does send (some apps report anonymous usage counts, with no identifiers) is listed plainly in its privacy policy."))}</div>
 <h2 class="sec serif">Questions</h2>
 {faq_html}
 {guide_html}<h2 class="sec serif">From the same shelf</h2>
@@ -385,7 +408,7 @@ ul.feats li{{display:flex;gap:13px;align-items:baseline;font-size:16.5px;max-wid
         {"@type": "SoftwareApplication", "name": name,
          "operatingSystem": "iOS", "applicationCategory": a["category"],
          "description": p["hook"],
-         "offers": {"@type": "Offer", "price": "12.99" if a.get("onetime") else "0",
+         "offers": {"@type": "Offer", "price": "0",
                     "priceCurrency": "USD", "description": price_note},
          "url": f"{ORIGIN}/apps/{key}/",
          "installUrl": f"https://apps.apple.com/app/id{a['id']}",
@@ -396,6 +419,9 @@ ul.feats li{{display:flex;gap:13px;align-items:baseline;font-size:16.5px;max-wid
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Softgrove", "item": ORIGIN + "/"},
             {"@type": "ListItem", "position": 2, "name": name}]}]}
+    if key == "pinweave":
+        ld["@graph"][0].pop("offers")
+        ld["@graph"][0]["isAccessibleForFree"] = True
     head = f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
     return page(a["seoTitle"], a["seoDesc"], f"/apps/{key}/", body, ld, head)
 
@@ -905,12 +931,13 @@ def tool_shell(app_key, eyebrow, h1, lede, calculator, below, ct=None, cta_headi
     a = DATA["apps"][app_key]
     cta_heading = cta_heading or "Keep it with you"
     cta_body = cta_body or f'Use {a["name"]} on iPhone when you need the full tool away from your desk.'
+    shadow = "rgb(44 40 44 / 6%)" if app_key == "pinweave" else "rgba(44,40,44,.06)"
     return f"""
 <style>
 .tool-hero{{padding:64px 0 30px;max-width:820px}}
 .tool-hero h1{{font-size:clamp(38px,6vw,60px);max-width:18ch;margin-top:8px}}
 .tool-hero .lede{{font-size:19px;color:#4d4850;margin-top:18px;max-width:64ch}}
-.calculator{{max-width:820px;background:#fff;border:1px solid var(--line);border-top:5px solid {a["accent"]};border-radius:14px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 30px rgba(44,40,44,.06)}}
+.calculator{{max-width:820px;background:#fff;border:1px solid var(--line);border-top:5px solid {a["accent"]};border-radius:14px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 30px {shadow}}}
 .fields{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 .field{{display:flex;flex-direction:column;gap:6px;min-width:0}}
 .field.wide{{grid-column:1/-1}}
@@ -1627,6 +1654,7 @@ def tool_ld(name, path, desc, category, faq_ld):
 
 TOOLS_INDEX = [
     # (path, title on hub, one-line, app key)
+    ("/tools/string-art-generator/", "String art generator", "Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.", "pinweave"),
     ("/tools/fuel-cost-calculator/", "Fuel cost calculator", "Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.", "motorlog"),
     ("/tools/houseplant-watering-calculator/", "Houseplant watering calculator", "How often to water 25 common houseplants, with your next watering dates.", "plantlog"),
     ("/tools/sourdough-hydration-calculator/", "Sourdough hydration calculator", "Dough hydration with levain included, or the water to hit a target, plus salt.", "banneton"),
@@ -1650,7 +1678,8 @@ TOOLS_INDEX = [
 def more_tools(current_path):
     items = "".join(
         f'<li><a href="{p}">{esc(t)}</a> — {esc(d)}</li>'
-        for p, t, d, _ in TOOLS_INDEX if p != current_path)
+        for p, t, d, _ in TOOLS_INDEX
+        if p != current_path and (current_path == "/tools/string-art-generator/" or p != "/tools/string-art-generator/"))
     return f'<section><h2>More free tools</h2><ul class="sources" style="font-size:15px">{items}</ul><p class="fine" style="margin-top:12px"><a href="/tools/">All free tools</a> · <a href="/templates/">Free printable templates</a></p></section>'
 
 # ------------------------------------------------------------ 1. fuel cost (MotorLog)
@@ -2916,6 +2945,71 @@ syncPreset();run();
     body = tool_shell("combwise", "Free beekeeping tool", "Bee syrup calculator", "How much sugar to add to your water for 1:1 spring syrup or 2:1 fall syrup — the correct weight-based ratio, with a cup measure for convenience.", calculator, below)
     return page("Bee Syrup Calculator — 1:1 & 2:1 Sugar Syrup for Bees | Softgrove", desc, path, body, ld, f'<meta name="apple-itunes-app" content="app-id={a["id"]}">', "/og/tools-bee-syrup-calculator.png")
 
+def string_art_tool():
+    a = DATA["apps"]["pinweave"]
+    path = "/tools/string-art-generator/"
+    calculator = r'''
+<style>
+.sa-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:start}
+.sa-preview-wrap{min-width:0}.sa-preview-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);background:#f4f1ea}
+.sa-source{margin-top:9px;overflow-wrap:anywhere}.sa-controls{display:grid;gap:17px}.sa-range-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.sa-range-head output{font-variant-numeric:tabular-nums;font-weight:600}
+.sa-controls label{display:flex;align-items:center;min-height:44px}.sa-controls input[type=file]{font-size:16px;min-height:46px;padding:7px}.sa-controls input[type=file]::file-selector-button{min-height:32px;margin-right:10px;border:0;border-radius:6px;background:var(--ink);color:var(--paper);font:600 16px/1 sans-serif;padding:6px 12px;cursor:pointer}
+.sa-controls input[type=range]{min-height:44px;padding:0;border:0}.sa-unit-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.sa-progress{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.sa-progress progress{display:block;width:100%;height:10px;margin:9px 0 4px;accent-color:#0F3D91}.sa-progress button:disabled{opacity:.45;cursor:not-allowed}
+.sa-results{margin-top:24px}.sa-materials{grid-template-columns:repeat(4,minmax(0,1fr))!important}.sa-materials dd{overflow-wrap:anywhere}.sa-step-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-top:24px}.sa-step-head h3{font-size:22px}.sa-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:12px}.sa-steps li{display:grid;grid-template-columns:34px 1fr 20px 1fr;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding:7px 2px;font-variant-numeric:tabular-nums}.sa-steps li>span:first-child{color:var(--muted);font-size:13px}.sa-steps strong{text-align:center}.sa-pro-note{margin-top:18px;padding:15px 17px;border-left:3px solid #0F3D91;background:#eef3fb}.app-page-link{margin-top:18px}.app-page-link a{display:inline-flex;align-items:center;min-height:44px}
+.tool-hero .eyebrow,.sa-results>.eyebrow{font-size:12px}.badge-store small{font-size:12px}.tool-copy summary{min-height:44px;align-items:center}.sa-range-head label,.mast nav a{min-width:44px}.mast .wordmark,.mast nav a,footer a{display:inline-flex;align-items:center;min-height:44px}.mast .wordmark b{color:#2f6f6e}
+@media(max-width:720px){.sa-workspace{grid-template-columns:1fr}.sa-materials{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){.sa-steps{grid-template-columns:1fr}.sa-unit-row{grid-template-columns:minmax(0,1fr) 94px}.sa-materials{grid-template-columns:1fr!important}}
+</style>
+<div class="sa-workspace">
+<div class="sa-preview-wrap">
+<canvas id="sa-preview" width="720" height="720" role="img" aria-label="Completed circular string art preview. Pin 1 is marked at the top."></canvas>
+<p class="fine sa-source" id="sa-source-name">Built-in geometric flower example</p>
+</div>
+<div class="sa-controls">
+<div class="field"><label for="sa-photo">Photo</label><input id="sa-photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">JPEG, PNG, or WebP. The photo stays in this browser.</span></div>
+<div class="field"><div class="sa-range-head"><label for="sa-pins">Pins</label><output id="sa-pins-value" for="sa-pins">240</output></div><input id="sa-pins" type="range" min="120" max="300" step="20" value="240"></div>
+<div class="field"><div class="sa-range-head"><label for="sa-lines">Maximum lines</label><output id="sa-lines-value" for="sa-lines">2,500</output></div><input id="sa-lines" type="range" min="500" max="4000" step="100" value="2500"></div>
+<div class="field"><div class="sa-range-head"><label for="sa-size">Board diameter</label><output id="sa-size-value" for="sa-size">40 cm</output></div><div class="sa-unit-row"><input id="sa-size" type="range" min="20" max="120" step="1" value="40"><select id="sa-unit" aria-label="Board diameter unit"><option value="cm">cm</option><option value="inch">inch</option></select></div></div>
+<div class="field"><label for="sa-palette">Board and thread</label><select id="sa-palette"><option value="blackOnWhite">Black thread / white board</option><option value="whiteOnBlack">White thread / black board</option></select></div>
+</div>
+</div>
+<div class="sa-progress">
+<p id="sa-status" role="status" aria-live="polite">The built-in example is ready.</p>
+<progress id="sa-progress" value="0" max="2500" aria-label="Conversion progress"></progress>
+<div class="actions"><button id="sa-cancel" class="secondary" type="button" disabled>Stop conversion</button></div>
+<p id="sa-error" class="error" role="alert" aria-live="assertive"></p>
+</div>
+<div class="result sa-results" aria-live="polite">
+<span class="eyebrow">Materials</span>
+<dl class="sa-materials"><div><dt>Pins</dt><dd id="sa-material-pins">240</dd></div><div><dt>Pin spacing</dt><dd id="sa-spacing">—</dd></div><div><dt>Thread path</dt><dd id="sa-thread">—</dd></div><div><dt>With 20% allowance</dt><dd id="sa-thread-allowance">—</dd></div></dl>
+<div class="sa-step-head"><h3>First 50 steps</h3><p class="fine"><span id="sa-shown-steps">50</span> shown · <span id="sa-total-steps">900</span> calculated</p></div>
+<ol id="sa-steps" class="sa-steps" aria-label="First 50 string art steps"></ol>
+<p class="sa-pro-note"><strong>Free guide: steps 1–50.</strong> Steps 51 onward and the real-size PDF template are available in Pinweave Pro as a one-time purchase.</p>
+</div>'''
+    faq_html, faq_ld = tool_faq([
+        ("Does this string art generator upload my photo?", "No. The browser reads, crops, and converts the image on your device. The page contains no code that sends the selected photo to a server."),
+        ("Where is pin 1, and which way do the numbers run?", "Pin 1 is at the top of the circle. Pin numbers increase clockwise, matching the default numbering used by Pinweave."),
+        ("How many steps are free?", "The web tool shows the first 50 FROM → TO steps. In the iPhone app, converting, every preview, the materials list, and steps 1–50 are free. A one-time Pinweave Pro purchase unlocks steps 51 onward and the real-size A4 or Letter PDF."),
+        ("Why can the result use fewer lines than the maximum I selected?", "The number is a ceiling. The deterministic solver stops early when no allowed line reduces the weighted difference between the photo and the thread preview."),
+        ("Can I use an HEIC photo?", "Not in this web tool. Export the HEIC photo as JPEG or PNG first. JPEG, PNG, and WebP files are supported."),
+    ])
+    below = f'''
+<section><h2>How to make a string art pattern</h2><p>Choose a JPEG, PNG, or WebP photo. The generator takes a centered square crop, turns it into grayscale, and builds a circular thread plan in a Web Worker so the page stays responsive. Set the pins, maximum lines, board diameter, and board/thread colors; each change starts a new deterministic conversion.</p><p>The preview and materials update when the run finishes. Follow the FROM → TO list by tying at pin 1, then moving to each numbered destination in order.</p></section>
+<section><h2>Choosing the pin count and line count</h2><p>More pins give the solver more chord endpoints and reduce the distance between neighboring nails. On a 40 cm circle, the straight spacing is about 10.5 mm at 120 pins, 5.2 mm at 240 pins, and 4.2 mm at 300 pins. The calculation is the chord between adjacent points, not the arc around the rim.</p><p>The line setting is a maximum. More lines can build denser tone and also increase thread length and build time. The solver stops before the limit when another allowed chord would not improve its weighted match.</p></section>
+<section><h2>Photos that work well</h2><p>Use one clear subject near the center, with a simple background and a broad light-to-dark range. A centered crop works best when the important features are not close to the left or right edge. Fine color differences disappear because the plan uses only thread coverage and grayscale tone.</p></section>
+<section><h2>How thread length is calculated</h2><p>Each step is a straight chord between two pins. The estimate adds every chord in the calculated sequence and scales the total by the board diameter. The materials panel also shows 20% extra for tying, tensioning, and handling. It is an estimate: knots and the path around each nail add length that the straight-chord total does not model.</p></section>
+<section><h2>How the conversion works</h2><p>The sequence starts at the top pin. At each step, the solver checks the allowed chords from the current pin and chooses the one that most reduces weighted squared error between the target tone and the thread coverage. It avoids nearby pins and the most recently visited pins, and ties resolve to the lower pin number, so the same image and settings produce the same steps.</p></section>
+<section><h2>Questions</h2>{faq_html}</section>
+<p class="app-page-link"><a href="/apps/pinweave/">See Pinweave for iPhone</a></p>
+{more_tools(path)}'''
+    desc = "Free online string art generator with a circular preview, materials estimate, and the first 50 numbered steps. Photos stay in your browser; no upload or sign-up."
+    ld = tool_ld("String Art Generator", path, desc, "DesignApplication", faq_ld)
+    body = tool_shell("pinweave", "Free browser tool", "String art generator", "Turn a photo into a circular string art pattern with a finished preview, materials estimate, and numbered steps. Free online; your photo stays in this browser.", calculator, below, "web_string_art_generator", "Continue every step in Pinweave", "Convert photos, use every preview and the materials list, and follow steps 1–50 free. A one-time Pinweave Pro purchase unlocks steps 51 onward and real-size PDF templates on A4 or Letter paper.")
+    head = (f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
+            '<script src="/assets/string-art-core.js" defer></script>'
+            '<script src="/assets/string-art.js" defer></script>')
+    return page("String Art Generator with Steps — Free Online Pattern Maker | Softgrove", desc, path, body, ld, head, "/og/tools-string-art-generator.png")
+
 # ---------------------------------------------------------------- tools hub
 def tools_hub():
     cards = ""
@@ -2943,8 +3037,8 @@ def tools_hub():
 </main>"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free web tools", "url": ORIGIN + "/tools/",
           "publisher": {"@type": "Organization", "name": "Softgrove", "url": ORIGIN + "/"}}
-    return page("Free Web Calculators — Fuel Cost, Sourdough Hydration, Reef Dosing & More | Softgrove",
-                "Seventeen free browser calculators from Softgrove: fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut list, board feet, miter angle, shelf sag, pet age, pet calories, whetstone angle, wallpaper rolls, dough temperature.",
+    return page("Free Web Tools — String Art, Fuel Cost, Sourdough Hydration & More | Softgrove",
+                "Nineteen free browser tools from Softgrove: string art patterns, fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut lists, woodworking, pet care, sharpening, wallpaper, dough temperature, and bee syrup.",
                 "/tools/", body, ld, "", "/og/tools.png")
 
 def templates_hub():
@@ -3016,9 +3110,9 @@ def llms_txt(paths):
             if a["asc"] not in DESCS: continue  # e.g. Fibrolog: added to apps.json, ASC desc not live yet
             p = PARSED[a["asc"]]; d = DESCS[a["asc"]]
             pricing = a.get("pricing")
-            price = f'free with no piece limit; Pro {pricing["weekly"]} or {pricing["lifetime"]} lifetime, with a {pricing["trial"]} for eligible customers' if pricing and "weekly" in pricing else (
+            price = "free conversion, previews, materials, and steps 1–50; one-time Pro purchase unlocks later steps and real-size PDF templates" if k == "pinweave" else (f'free with no piece limit; Pro {pricing["weekly"]} or {pricing["lifetime"]} lifetime, with a {pricing["trial"]} for eligible customers' if pricing and "weekly" in pricing else (
                 f'free core; one-time {pricing["lifetime"]} Lifetime unlock adds Blade Card sharing and CSV export (no subscription)' if pricing else
-                f"free core; Premium ${p['monthly']}/mo or ${p['yearly']}/yr" if p["monthly"] else "free")
+                f"free core; Premium ${p['monthly']}/mo or ${p['yearly']}/yr" if p["monthly"] else "free"))
             lines.append(f"- [{a['name']}]({ORIGIN}/apps/{k}/): {d['subtitle']} — {a['catLabel']}; {price}. App Store id{a['id']}.")
     lines += ["", "## Free web tools (no sign-up, no install)",
               f"- [Film Reciprocity Failure Calculator]({ORIGIN}/tools/reciprocity-calculator/): Reciprocity-corrected long exposure times for HP5 Plus, Tri-X, T-Max, Delta, Portra 400, Fomapan, and more.",
@@ -3108,6 +3202,7 @@ def main():
              "/tools/kiln-firing-cost-calculator/": kiln_cost_tool(),
              "/tools/cut-list-optimizer/": cutlist_tool(),
              "/tools/": tools_hub(),
+             "/tools/string-art-generator/": string_art_tool(),
              "/tools/fuel-cost-calculator/": fuel_cost_tool(),
              "/tools/houseplant-watering-calculator/": watering_tool(),
              "/tools/sourdough-hydration-calculator/": hydration_tool(),
@@ -3140,6 +3235,10 @@ def main():
         if path.endswith("/"): f = f / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(content)
+    assets_out = OUT / "assets"
+    assets_out.mkdir(parents=True, exist_ok=True)
+    for filename in ("string_art_core.js", "string_art_worker.js", "string_art.js"):
+        shutil.copyfile(ROOT / filename, assets_out / filename.replace("_", "-"))
     (OUT / "robots.txt").write_text(robots())
     (OUT / "llms.txt").write_text(llms_txt(pages))
     (OUT / "sitemap.xml").write_text(sitemap({p: c for p, c in pages.items() if p != "/404.html"}))

@@ -123,6 +123,7 @@ def main():
     jobs.append(("templates", "Tracker templates, free to print.", "PDF · no sign-up",
                  [DATA["apps"][t["app"]]["accent"] for t in DATA["templates"].values()]))
     tool_jobs = [
+        ("tools-string-art-generator", "String art generator with steps", "pinweave"),
         ("tools-reciprocity-calculator", "Film reciprocity failure calculator", "filmrecip"),
         ("tools-kiln-firing-cost-calculator", "Kiln firing cost calculator", "kilncost"),
         ("tools-cut-list-optimizer", "Cut list optimizer", "boardcut"),
@@ -154,10 +155,20 @@ def main():
     for slug, t in DATA["templates"].items():
         jobs.append((f"templates-{slug}", t["h1"], "Free PDF download",
                      [DATA["apps"][t["app"]]["accent"]]))
+    og_names = set(sys.argv[2:]) if len(sys.argv) > 2 and sys.argv[1] == "--og" else set()
+    if og_names:
+        known = {name for name, _, _, _ in jobs}
+        missing = sorted(og_names - known)
+        if missing:
+            raise SystemExit("unknown OG job(s): " + ", ".join(missing))
+        jobs = [job for job in jobs if job[0] in og_names]
     for name, title, sub, chips in jobs:
         src = tmp / f"{name}.html"; src.write_text(og_html(title, sub, chips))
         chrome([f"--screenshot={og_dir / (name + '.png')}", "--window-size=1200,630", f"file://{src}"])
         print("og:", name)
+    if og_names:
+        shutil.rmtree(tmp)
+        return
     logo_src = tmp / "logo.html"; logo_src.write_text(LOGO_HTML)
     chrome([f"--screenshot={OUT / 'logo.png'}", "--window-size=512,512", f"file://{logo_src}"])
     print("logo: 512x512")

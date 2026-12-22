@@ -40,6 +40,7 @@
       "note": "Calculators that earn their place at the bench.",
       "apps": [
         "boardcut",
+        "pinweave",
         "kilncost"
       ]
     },
@@ -241,6 +242,29 @@
       "seoTitle": "Boardcut — Cut List Optimizer for Plywood & Boards",
       "seoDesc": "Turn a parts list into an optimized cutting diagram on iPhone. Fraction keypad, grain-aware layouts, offline. Plan free with no piece limit; choose weekly Pro or a $12.99 lifetime unlock for exports and offcut stock.",
       "template": "cut-list-template"
+    },
+    "pinweave": {
+      "name": "Pinweave",
+      "asc": "Pinweave",
+      "id": "6842829252",
+      "bg": "#EAF0FA",
+      "accent": "#0F3D91",
+      "deep": "#0A2E70",
+      "spine_bg": "#0F3D91",
+      "spine_text": "#FFFFFF",
+      "category": "LifestyleApplication",
+      "catLabel": "String art planner",
+      "spineLabel": "String art",
+      "featuresLabel": "What you can make",
+      "shotExt": "png",
+      "shotAlts": [
+        "Pinweave Final preview with pin numbers and materials summary",
+        "Pinweave materials list with nail spacing and thread length",
+        "Pinweave step guide showing large FROM and TO pin numbers"
+      ],
+      "privacyText": "Photo conversion runs on your iPhone and the photo is not uploaded. No account. Your projects stay on your device.",
+      "seoTitle": "Pinweave — Photo to String Art Pattern & Step Guide",
+      "seoDesc": "Turn a photo into a circular or square string art plan on iPhone. Preview the result, calculate materials, follow numbered steps, and print a real-size template. Free through step 50; Pro is a one-time purchase."
     },
     "whetlog": {
       "name": "Whetlog",

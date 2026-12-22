@@ -16,6 +16,7 @@
 - [ReadLog](https://softgrove.github.io/apps/readlog/): Track every book you read — Reading journal; free core; Premium $2.99/mo or $19.99/yr. App Store id6781130239.
 - [Coralog](https://softgrove.github.io/apps/coralog/): Reef tank & dosing tracker — Reef tank tracker; free core; Premium $2.99/mo or $19.99/yr. App Store id6786378477.
 - [Boardcut](https://softgrove.github.io/apps/boardcut/): Plywood & sheet cut calculator — Cut list optimizer; free with no piece limit; Pro $1.99/week or $12.99 lifetime, with a 3-day free trial for eligible customers. App Store id6787905177.
+- [Pinweave](https://softgrove.github.io/apps/pinweave/): Photo to nail & thread pattern — String art planner; free conversion, previews, materials, and steps 1–50; one-time Pro purchase unlocks later steps and real-size PDF templates. App Store id6842829252.
 - [KilnCost](https://softgrove.github.io/apps/kilncost/): Kiln firing cost calculator — Kiln firing cost calculator; free core; one-time $6.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6807705100.
 - [Whetlog](https://softgrove.github.io/apps/whetlog/): Whetstone & knife tracker — Sharpening log; free core; one-time $9.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6806297103.
 - [FilmRecip](https://softgrove.github.io/apps/filmrecip/): Film reciprocity calculator — Film reciprocity calculator; free core; one-time $7.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6809852097.
@@ -24,6 +25,7 @@
 - [Film Reciprocity Failure Calculator](https://softgrove.github.io/tools/reciprocity-calculator/): Reciprocity-corrected long exposure times for HP5 Plus, Tri-X, T-Max, Delta, Portra 400, Fomapan, and more.
 - [Kiln Firing Cost Calculator](https://softgrove.github.io/tools/kiln-firing-cost-calculator/): Electric kiln firing cost from kilowatts, Orton cone, ramp rate, and electricity rate; 49 Skutt/L&L presets or custom.
 - [Cut List Optimizer](https://softgrove.github.io/tools/cut-list-optimizer/): Guillotine cutting diagram, sheet count and yield from sheet and part dimensions in mm or inches, kerf-aware; no part limit.
+- [String art generator](https://softgrove.github.io/tools/string-art-generator/): Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.
 - [Fuel cost calculator](https://softgrove.github.io/tools/fuel-cost-calculator/): Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.
 - [Houseplant watering calculator](https://softgrove.github.io/tools/houseplant-watering-calculator/): How often to water 25 common houseplants, with your next watering dates.
 - [Sourdough hydration calculator](https://softgrove.github.io/tools/sourdough-hydration-calculator/): Dough hydration with levain included, or the water to hit a target, plus salt.

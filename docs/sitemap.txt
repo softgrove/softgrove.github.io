@@ -4,6 +4,7 @@ https://softgrove.github.io/tools/reciprocity-calculator/
 https://softgrove.github.io/tools/kiln-firing-cost-calculator/
 https://softgrove.github.io/tools/cut-list-optimizer/
 https://softgrove.github.io/tools/
+https://softgrove.github.io/tools/string-art-generator/
 https://softgrove.github.io/tools/fuel-cost-calculator/
 https://softgrove.github.io/tools/houseplant-watering-calculator/
 https://softgrove.github.io/tools/sourdough-hydration-calculator/
@@ -43,6 +44,7 @@ https://softgrove.github.io/apps/motorlog/
 https://softgrove.github.io/apps/readlog/
 https://softgrove.github.io/apps/coralog/
 https://softgrove.github.io/apps/boardcut/
+https://softgrove.github.io/apps/pinweave/
 https://softgrove.github.io/apps/whetlog/
 https://softgrove.github.io/apps/kilncost/
 https://softgrove.github.io/apps/filmrecip/
