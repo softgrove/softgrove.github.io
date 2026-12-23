@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>zine video</title>
+<style>body{margin:0;width:1920px;height:1080px;background:#fff;position:relative;overflow:hidden;color:#15121a;font-family:"Avenir Next","Nunito Sans",sans-serif}
+#stage{position:absolute;inset:0}
+canvas{position:absolute;right:20px;top:40px;width:1240px;height:900px}
+.t{position:absolute;left:96px;font-family:Didot,"Bodoni Moda",serif;color:#5a1830;letter-spacing:-.022em}
+#say{top:300px;width:640px;font-size:78px;line-height:1.1;text-wrap:balance}
+#count{position:absolute;left:100px;top:232px;font-size:36px}
+#title{top:170px;font-size:138px;line-height:1.04;width:1100px}
+#bar{position:absolute;left:96px;right:96px;bottom:84px;height:3px;background:#ecd9d6}#bar i{position:absolute;left:0;top:0;height:3px;background:#5a1830}
+#bar b{position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:#f2c9c0;border:3px solid #5a1830;margin-left:-16px;box-sizing:content-box}
+#end{position:absolute;inset:0;background:#f2c9c0;color:#15121a}#end .t{top:236px;font-size:124px;line-height:1.05;width:1000px}
+#end p{position:absolute;left:100px;margin:0;font-size:40px;line-height:1.45}#end .u{top:566px;font-weight:600;color:#5a1830;font-size:46px}#end .f{top:752px;width:1020px;white-space:nowrap}
+#end img{position:absolute;right:120px;top:210px;width:660px;box-shadow:0 26px 60px rgba(90,24,48,.22)}</style>
+<div id="stage"><canvas id="c" width="1860" height="1350"></canvas><div id="count"></div><div id="say" class="t"></div><div id="title" class="t">How to fold a zine from one sheet</div><div id="bar"><i></i><b></b></div></div>
+<div id="end"><div class="t">Print a sheet and fold along</div><p class="u">softgrove.github.io/tools/<br>how-to-fold-a-zine</p><p class="f">Free A4 and US Letter PDFs.<br>To put photos on the pages, try Foldzine for iPhone.</p><img src="../assets/zine/sheet-letter.webp"></div>
+<script src="../zine_fold_core.js"></script><script src="../zine_fold_view.js"></script><script src="../zine_guide.js"></script>
+<script>
+const SAY=["Lay the sheet flat, printed side up.","Fold the top half back. Crease it, then open it.","Fold the right half back, behind the left.","Fold the left edge back to the fold. Crease it, then open it.","Cut from the folded edge to the middle crease. Stop there.","Open the sheet, then fold the top half back again.","Push the two ends together until the slit opens.","Wrap the pages around so the cover is in front.","Press it flat and turn the page."];
+// [読む時間, 動く時間, 止める時間]（秒）
+const T=[[0,0,4],[1.4,5,.8],[1.4,2.6,1],[1.6,5,.8],[1.6,3.4,1.6],[1.6,3.8,1],[1.6,4.4,1.2],[1.6,3.4,1.2],[1.4,5.4,1.8]];
+const INTRO=4,END=7;let at=INTRO;const S=T.map(x=>{const s=at;at+=x[0]+x[1]+x[2];return s});const TOTAL=at+END;
+const v=new ZineView(c,Object.assign({art:ZineGuide.art(),keep:true},ZineGuide.LOOK,{zoom:1}));const $=s=>document.querySelector(s);
+window.TOTAL=TOTAL;window.CUES=T.map((x,i)=>({step:i,from:S[i]+x[0],dur:x[1]}));
+window.frame=q=>{let key;const intro=q<INTRO,end=q>=at;$("#end").hidden=!end;$("#end").style.display=end?"":"none";$("#title").style.display=intro?"":"none";$("#say").style.display=$("#count").style.display=intro?"none":"";
+ if(end)return"end";let s,t;if(intro){s=8;t=.32}else{s=S.findLastIndex(x=>q>=x);const k=T[s],u=q-S[s]-k[0];t=k[1]?Math.min(1,Math.max(0,u/k[1])):0;$("#count").textContent="Step "+(s+1)+" of 9";$("#say").textContent=SAY[s]}
+ v.opt.zoom=intro?.84:1;v.yaw=intro?.1:0;v.draw(s,t);const p=intro?0:(s+t)/9*100;$("#bar i").style.width=p+"%";$("#bar b").style.left=p+"%";return(intro?"i":s)+":"+t.toFixed(5)};
+frame(+(location.hash.slice(1)||0));</script>
