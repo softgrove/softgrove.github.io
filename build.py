@@ -308,6 +308,9 @@ def app_page(key):
         faqs.append((f"Does {name} give medical advice?",
                      f"No. {p['disc']}"))
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>" for q, ans in faqs)
+    press_html = "".join(
+        f'\n<p class="tpl-link">{esc(p["note"])} <a href="{esc(p["url"])}" hreflang="{esc(p["lang"])}">{esc(p["title"])}</a> — {esc(p["source"])}</p>'
+        for p in a.get("press", []))
     built = lambda k: DATA["apps"][k]["asc"] in DESCS  # only link apps that have a built /apps/<k>/ page
     sibs = [k for sh in DATA["shelves"] for k in sh["apps"] if k != key and built(k)][:20]
     same_shelf = next(sh["apps"] for sh in DATA["shelves"] if key in sh["apps"])
@@ -400,7 +403,7 @@ ul.feats li{{display:flex;gap:13px;align-items:baseline;font-size:16.5px;max-wid
 <h2 class="sec serif">Private by design</h2>
 <div class="privacy">{esc(a.get("privacyText", f"Everything you record stays on your device. {name} never uploads what you record, and never shares or sells your data. No account needed — delete the app and your entries are gone. Anything the app does send (some apps report anonymous usage counts, with no identifiers) is listed plainly in its privacy policy."))}</div>
 <h2 class="sec serif">Questions</h2>
-{faq_html}
+{faq_html}{press_html}
 {guide_html}<h2 class="sec serif">From the same shelf</h2>
 <div class="sibs">{sib_html}</div>
 </main>"""

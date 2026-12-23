@@ -72,6 +72,15 @@
       "catLabel": "Eczema tracking",
       "template": "eczema-tracker-printable",
       "spineLabel": "Eczema",
+      "press": [
+        {
+          "note": "Written about in German:",
+          "title": "Neurodermitis und Sport: 10 Hauttagebuch-Apps",
+          "url": "https://fragfitty.de/artikel/neurodermitis-haut-tagebuch-apps-sport",
+          "lang": "de",
+          "source": "Frag Fitty"
+        }
+      ],
       "seoTitle": "Skinote — Eczema Tracker & Trigger Log for iPhone",
       "seoDesc": "Track eczema flares, itch, and triggers on iPhone. Photos, trends, and a dermatologist-ready PDF. Free core, no account — data stays on your device.",
       "spine_bg": "#3A2E3A",
