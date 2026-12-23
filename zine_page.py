@@ -64,6 +64,7 @@ body{background:#fff;color:var(--ink);font:17px/1.5 "Avenir Next","Nunito Sans",
 .app img{width:120px;height:120px;border-radius:27px;display:block}.zg .app h2{color:var(--pink);font-size:clamp(34px,3.6vw,48px)}.app p{margin-top:12px;max-width:34em}
 .zg .app .badge-store{color:#fff;background:#000}
 body>footer{margin-top:0;border-top:0}body>footer a{display:inline-flex;align-items:center;min-height:44px}
+footer .wrap{max-width:1184px;padding-left:24px;padding-right:24px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}footer .wrap>*{margin:0;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
 @media(max-width:1000px){.app .in{grid-template-columns:auto 1fr}.app .badge-store{grid-column:2;justify-self:start}.print .in,.why{grid-template-columns:1fr;gap:40px}.why dl{grid-column:1}.steps ol{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 .stage{height:max(700px,100svh);display:flex;flex-direction:column;padding:0 22px 12px}
