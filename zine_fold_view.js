@@ -18,7 +18,7 @@ void main(){
   if(marks.w>=0.0){ float in2=step(1.0,x)*step(x,3.0); float reach=abs(x-2.0);
     float dash=step(0.5, fract(x*12.0)); float done=step(1.0-marks.w, 1.0-reach)*step(0.001,marks.w);
     c = mix(c, cutInk, line(y-H, 0.008)*in2*max(dash,done)); }
-  float l = 0.80 + 0.24*max(dot(normalize(n), light),0.0) - 0.10*max(-dot(normalize(n), light),0.0);
+  float l = 0.87 + 0.15*max(dot(normalize(n), light),0.0) - 0.10*max(-dot(normalize(n), light),0.0);
   o = vec4(min(c*l,1.0),1.0); }`;
   const FLAT_VS = `#version 300 es
 in vec3 pos; uniform mat4 vp; void main(){ gl_Position=vp*vec4(pos,1.0); }`;
@@ -28,7 +28,7 @@ precision mediump float; out vec4 o; void main(){ o=vec4(1.0); }`;
 in vec2 pos; uniform mat4 vp; uniform vec4 area; uniform float y; out vec2 v; void main(){ v=pos; gl_Position=vp*vec4(mix(area.x,area.z,pos.x), y, mix(area.y,area.w,pos.y),1.0); }`;
   const FLOOR_FS = `#version 300 es
 precision highp float; in vec2 v; uniform sampler2D sh; uniform vec4 ink; out vec4 o;
-void main(){ float s=0.0, t=0.0; for(int i=0;i<48;i++){ float r=sqrt((float(i)+0.5)/48.0), a=float(i)*2.39996; vec2 d=vec2(cos(a),sin(a))*r*0.045; float k=1.0-r*0.6; s+=texture(sh,v+d).r*k; t+=k; } o=vec4(ink.rgb, ink.a*s/t); }`;
+void main(){ float s=0.0, t=0.0; for(int i=0;i<80;i++){ float r=sqrt((float(i)+0.5)/80.0), a=float(i)*2.39996; vec2 d=vec2(cos(a),sin(a))*r*0.045; float k=1.0-r*0.6; s+=texture(sh,v+d).r*k; t+=k; } o=vec4(ink.rgb, ink.a*s/t); }`;
 
   const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
   const persp = (fov, asp, n, f) => { const t = 1 / Math.tan(fov / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };

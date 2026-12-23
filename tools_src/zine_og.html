@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>zine og</title>
+<style>body{margin:0;width:1200px;height:630px;background:#fff;position:relative;overflow:hidden}
+canvas{position:absolute;right:-10px;top:10px;width:720px;height:610px}
+h1{position:absolute;left:64px;top:128px;margin:0;width:620px;font:400 92px/1.02 Didot,"Bodoni Moda",serif;letter-spacing:-.02em;color:#5a1830}
+p{position:absolute;left:66px;bottom:64px;margin:0;font:400 30px/1.35 "Avenir Next","Nunito Sans",sans-serif;color:#15121a}</style>
+<canvas id="c" width="1440" height="1220"></canvas><h1>Fold a zine<br>from one<br>sheet</h1><p>3D guide and free A4 / Letter PDF</p>
+<script src="../zine_fold_core.js"></script><script src="../zine_fold_view.js"></script><script src="../zine_guide.js"></script>
+<script>const v=new ZineView(c,Object.assign({art:ZineGuide.art(),keep:true},ZineGuide.LOOK,{zoom:1.02}));v.draw(8,.32)</script>

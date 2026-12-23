@@ -26,6 +26,7 @@
 - [Kiln Firing Cost Calculator](https://softgrove.github.io/tools/kiln-firing-cost-calculator/): Electric kiln firing cost from kilowatts, Orton cone, ramp rate, and electricity rate; 49 Skutt/L&L presets or custom.
 - [Cut List Optimizer](https://softgrove.github.io/tools/cut-list-optimizer/): Guillotine cutting diagram, sheet count and yield from sheet and part dimensions in mm or inches, kerf-aware; no part limit.
 - [String art generator](https://softgrove.github.io/tools/string-art-generator/): Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.
+- [How to fold a zine](https://softgrove.github.io/tools/how-to-fold-a-zine/): Fold one sheet into an eight-page zine with a sheet you can turn in 3D, plus free A4 and Letter PDFs to print.
 - [Fuel cost calculator](https://softgrove.github.io/tools/fuel-cost-calculator/): Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.
 - [Houseplant watering calculator](https://softgrove.github.io/tools/houseplant-watering-calculator/): How often to water 25 common houseplants, with your next watering dates.
 - [Sourdough hydration calculator](https://softgrove.github.io/tools/sourdough-hydration-calculator/): Dough hydration with levain included, or the water to hit a target, plus salt.

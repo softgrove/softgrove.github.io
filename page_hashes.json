@@ -20,72 +20,76 @@
   "lastmod": "2026-12-10"
  },
  "/tools/": {
-  "hash": "f946c010976f56f0",
+  "hash": "d556d77663d078da",
   "lastmod": "2026-12-22"
  },
  "/tools/string-art-generator/": {
-  "hash": "910ba31b3b331fd3",
+  "hash": "ab21e94a2e6e603b",
+  "lastmod": "2026-12-22"
+ },
+ "/tools/how-to-fold-a-zine/": {
+  "hash": "da34253189dad114",
   "lastmod": "2026-12-22"
  },
  "/tools/fuel-cost-calculator/": {
-  "hash": "0900849e81ca34c4",
-  "lastmod": "2026-09-18"
+  "hash": "114f01bea8464b57",
+  "lastmod": "2026-12-22"
  },
  "/tools/houseplant-watering-calculator/": {
-  "hash": "a41f8e6dcee1a296",
-  "lastmod": "2026-11-02"
+  "hash": "6b68138f3d15b5cb",
+  "lastmod": "2026-12-22"
  },
  "/tools/sourdough-hydration-calculator/": {
-  "hash": "5013588d09b3d9bd",
-  "lastmod": "2026-09-18"
+  "hash": "1567808d33d55329",
+  "lastmod": "2026-12-22"
  },
  "/tools/reef-dosing-calculator/": {
-  "hash": "a05a31d76de923a4",
-  "lastmod": "2026-09-18"
+  "hash": "ea80eecc7298a746",
+  "lastmod": "2026-12-22"
  },
  "/tools/reading-time-calculator/": {
-  "hash": "a44422ea36a4a1f0",
-  "lastmod": "2026-09-18"
+  "hash": "ca0038cb5c25757b",
+  "lastmod": "2026-12-22"
  },
  "/tools/varroa-mite-calculator/": {
-  "hash": "e582a782551a6d58",
-  "lastmod": "2026-09-18"
+  "hash": "d60c7211c618a38b",
+  "lastmod": "2026-12-22"
  },
  "/tools/board-feet-calculator/": {
-  "hash": "3d5ab35cd5319372",
-  "lastmod": "2026-09-18"
+  "hash": "7b3cdba00d306145",
+  "lastmod": "2026-12-22"
  },
  "/tools/miter-angle-calculator/": {
-  "hash": "098b6726202dd296",
-  "lastmod": "2026-09-18"
+  "hash": "77adc6601dd7d884",
+  "lastmod": "2026-12-22"
  },
  "/tools/wood-shelf-sag-calculator/": {
-  "hash": "11bbbd440b0068b3",
-  "lastmod": "2026-09-18"
+  "hash": "58fc3b9d2f5e3a5e",
+  "lastmod": "2026-12-22"
  },
  "/tools/pet-age-calculator/": {
-  "hash": "f8c4b0a3b3c3f3be",
-  "lastmod": "2026-09-18"
+  "hash": "8d9e8336df322774",
+  "lastmod": "2026-12-22"
  },
  "/tools/dog-cat-calorie-calculator/": {
-  "hash": "ced9270833bdf32b",
-  "lastmod": "2026-09-18"
+  "hash": "ac7f1fbef93c1a53",
+  "lastmod": "2026-12-22"
  },
  "/tools/whetstone-angle-calculator/": {
-  "hash": "762f3bb17e6d69b1",
-  "lastmod": "2026-09-18"
+  "hash": "64235d5afcbf29ff",
+  "lastmod": "2026-12-22"
  },
  "/tools/wallpaper-roll-calculator/": {
-  "hash": "1308f494a7008d36",
-  "lastmod": "2026-09-18"
+  "hash": "a5300ea2a427cae8",
+  "lastmod": "2026-12-22"
  },
  "/tools/dough-temperature-calculator/": {
-  "hash": "f9548b18f245dc45",
-  "lastmod": "2026-09-18"
+  "hash": "fcd949a4221a83ab",
+  "lastmod": "2026-12-22"
  },
  "/tools/bee-syrup-calculator/": {
-  "hash": "0c2201a87cbb9efc",
-  "lastmod": "2026-09-18"
+  "hash": "0e2f4f9014ba5b67",
+  "lastmod": "2026-12-22"
  },
  "/pt-br/plano-de-corte-mdf/": {
   "hash": "9d855903b7e16e31",

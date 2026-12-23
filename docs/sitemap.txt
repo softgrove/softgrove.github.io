@@ -5,6 +5,7 @@ https://softgrove.github.io/tools/kiln-firing-cost-calculator/
 https://softgrove.github.io/tools/cut-list-optimizer/
 https://softgrove.github.io/tools/
 https://softgrove.github.io/tools/string-art-generator/
+https://softgrove.github.io/tools/how-to-fold-a-zine/
 https://softgrove.github.io/tools/fuel-cost-calculator/
 https://softgrove.github.io/tools/houseplant-watering-calculator/
 https://softgrove.github.io/tools/sourdough-hydration-calculator/

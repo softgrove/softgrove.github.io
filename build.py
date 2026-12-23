@@ -1658,6 +1658,7 @@ def tool_ld(name, path, desc, category, faq_ld):
 TOOLS_INDEX = [
     # (path, title on hub, one-line, app key)
     ("/tools/string-art-generator/", "String art generator", "Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.", "pinweave"),
+    ("/tools/how-to-fold-a-zine/", "How to fold a zine", "Fold one sheet into an eight-page zine with a sheet you can turn in 3D, plus free A4 and Letter PDFs to print.", None),
     ("/tools/fuel-cost-calculator/", "Fuel cost calculator", "Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.", "motorlog"),
     ("/tools/houseplant-watering-calculator/", "Houseplant watering calculator", "How often to water 25 common houseplants, with your next watering dates.", "plantlog"),
     ("/tools/sourdough-hydration-calculator/", "Sourdough hydration calculator", "Dough hydration with levain included, or the water to hit a target, plus salt.", "banneton"),
@@ -3041,7 +3042,7 @@ def tools_hub():
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free web tools", "url": ORIGIN + "/tools/",
           "publisher": {"@type": "Organization", "name": "Softgrove", "url": ORIGIN + "/"}}
     return page("Free Web Tools — String Art, Fuel Cost, Sourdough Hydration & More | Softgrove",
-                "Nineteen free browser tools from Softgrove: string art patterns, fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut lists, woodworking, pet care, sharpening, wallpaper, dough temperature, and bee syrup.",
+                "Twenty free browser tools from Softgrove: string art patterns, zine folding, fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut lists, woodworking, pet care, sharpening, wallpaper, dough temperature, and bee syrup.",
                 "/tools/", body, ld, "", "/og/tools.png")
 
 def templates_hub():
@@ -3199,6 +3200,7 @@ def projects_hub():
 
 # --------------------------------------------------------------------- build
 def main():
+    import zine_page
     OUT.mkdir(exist_ok=True)
     pages = {"/": house(), "/templates/": templates_hub(), "/404.html": not_found(),
              "/tools/reciprocity-calculator/": reciprocity_tool(),
@@ -3206,6 +3208,7 @@ def main():
              "/tools/cut-list-optimizer/": cutlist_tool(),
              "/tools/": tools_hub(),
              "/tools/string-art-generator/": string_art_tool(),
+             zine_page.PATH: zine_page.page(sys.modules[__name__]),
              "/tools/fuel-cost-calculator/": fuel_cost_tool(),
              "/tools/houseplant-watering-calculator/": watering_tool(),
              "/tools/sourdough-hydration-calculator/": hydration_tool(),
@@ -3242,6 +3245,7 @@ def main():
     assets_out.mkdir(parents=True, exist_ok=True)
     for filename in ("string_art_core.js", "string_art_worker.js", "string_art.js"):
         shutil.copyfile(ROOT / filename, assets_out / filename.replace("_", "-"))
+    zine_page.copy(ROOT, assets_out)
     (OUT / "robots.txt").write_text(robots())
     (OUT / "llms.txt").write_text(llms_txt(pages))
     (OUT / "sitemap.xml").write_text(sitemap({p: c for p, c in pages.items() if p != "/404.html"}))
