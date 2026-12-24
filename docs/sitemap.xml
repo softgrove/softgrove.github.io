@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://softgrove.github.io/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://softgrove.github.io/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/templates/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/reciprocity-calculator/</loc><lastmod>2026-09-18</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/kiln-firing-cost-calculator/</loc><lastmod>2026-09-18</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/cut-list-optimizer/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://softgrove.github.io/tools/string-art-generator/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://softgrove.github.io/tools/string-art-generator/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/how-to-fold-a-zine/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/fuel-cost-calculator/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://softgrove.github.io/tools/houseplant-watering-calculator/</loc><lastmod>2026-12-22</lastmod></url>
@@ -25,6 +25,10 @@
 <url><loc>https://softgrove.github.io/tools/bee-syrup-calculator/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://softgrove.github.io/pt-br/plano-de-corte-mdf/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://softgrove.github.io/es/optimizador-de-cortes/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://softgrove.github.io/de/fadenbild-generator/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://softgrove.github.io/es/generador-hilorama-con-fotos/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://softgrove.github.io/fr/tableau-fil-tendu-photo/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://softgrove.github.io/ja/string-art-pattern/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/projects/</loc><lastmod>2026-11-09</lastmod></url>
 <url><loc>https://softgrove.github.io/projects/bookshelf/</loc><lastmod>2026-11-09</lastmod></url>
 <url><loc>https://softgrove.github.io/projects/cabinet/</loc><lastmod>2026-11-09</lastmod></url>
@@ -46,11 +50,12 @@
 <url><loc>https://softgrove.github.io/apps/motorlog/</loc><lastmod>2026-11-15</lastmod></url>
 <url><loc>https://softgrove.github.io/apps/readlog/</loc><lastmod>2026-11-15</lastmod></url>
 <url><loc>https://softgrove.github.io/apps/coralog/</loc><lastmod>2026-11-15</lastmod></url>
-<url><loc>https://softgrove.github.io/apps/boardcut/</loc><lastmod>2026-11-02</lastmod></url>
-<url><loc>https://softgrove.github.io/apps/pinweave/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://softgrove.github.io/apps/boardcut/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://softgrove.github.io/apps/pinweave/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/apps/whetlog/</loc><lastmod>2026-09-18</lastmod></url>
-<url><loc>https://softgrove.github.io/apps/kilncost/</loc><lastmod>2026-09-18</lastmod></url>
+<url><loc>https://softgrove.github.io/apps/kilncost/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/apps/filmrecip/</loc><lastmod>2026-09-18</lastmod></url>
+<url><loc>https://softgrove.github.io/apps/stairline/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://softgrove.github.io/templates/eczema-tracker-printable/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://softgrove.github.io/templates/car-maintenance-log-template/</loc><lastmod>2026-10-22</lastmod></url>
 <url><loc>https://softgrove.github.io/templates/gout-food-diary-printable/</loc><lastmod>2026-10-22</lastmod></url>

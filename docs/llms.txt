@@ -18,6 +18,7 @@
 - [Boardcut](https://softgrove.github.io/apps/boardcut/): Plywood & sheet cut calculator — Cut list optimizer; free with no piece limit; Pro $1.99/week or $12.99 lifetime, with a 3-day free trial for eligible customers. App Store id6787905177.
 - [Pinweave](https://softgrove.github.io/apps/pinweave/): Photo to nail & thread pattern — String art planner; free conversion, previews, materials, and steps 1–50; one-time Pro purchase unlocks later steps and real-size PDF templates. App Store id6842829252.
 - [KilnCost](https://softgrove.github.io/apps/kilncost/): Kiln firing cost calculator — Kiln firing cost calculator; free core; one-time $6.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6807705100.
+- [Stairline](https://softgrove.github.io/apps/stairline/): Rise, Run & Stringer Layout — Stair stringer calculator; free. App Store id6820909482.
 - [Whetlog](https://softgrove.github.io/apps/whetlog/): Whetstone & knife tracker — Sharpening log; free core; one-time $9.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6806297103.
 - [FilmRecip](https://softgrove.github.io/apps/filmrecip/): Film reciprocity calculator — Film reciprocity calculator; free core; one-time $7.99 Lifetime unlock adds Blade Card sharing and CSV export (no subscription). App Store id6809852097.
 

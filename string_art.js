@@ -3,6 +3,25 @@
 
   const core = window.StringArtCore;
   const gridSize = core.GRID_SIZE;
+  // Localized pages set window.StringArtText before this file runs.
+  const text = Object.assign({
+    locale: "en-US",
+    pin1: "PIN 1",
+    preparing: "Preparing the line paths…",
+    building: "Building the pattern: {c} of up to {t} lines",
+    done: "Pattern ready: {n} steps.",
+    hitLimit: "This uses every line you allowed.",
+    early: "The solver stopped when another line no longer improved the match.",
+    calcError: "The pattern could not be calculated.",
+    stopped: "Conversion stopped.",
+    workerError: "The pattern could not be calculated in this browser. Try reloading the page.",
+    heic: "HEIC is not supported here. Export the photo as JPEG or PNG, then choose it again.",
+    badType: "This image type is not supported. Choose a JPEG, PNG, or WebP file.",
+    crop: "{f} — centered square crop",
+    unreadable: "This image could not be read. Choose a valid JPEG, PNG, or WebP file. HEIC is not supported.",
+    stoppedKeep: "Conversion stopped. The current preview is still available.",
+  }, window.StringArtText);
+  const fill = (template, values) => template.replace(/\{(\w)\}/g, (match, key) => values[key]);
   const elements = {
     file: document.querySelector("#sa-photo"),
     pins: document.querySelector("#sa-pins"),
@@ -49,19 +68,19 @@
   }
 
   function updateLabels() {
-    elements.pinsValue.textContent = Number(elements.pins.value).toLocaleString("en-US");
-    elements.linesValue.textContent = Number(elements.lines.value).toLocaleString("en-US");
-    elements.sizeValue.textContent = `${Number(elements.size.value).toLocaleString("en-US")} ${elements.unit.value}`;
+    elements.pinsValue.textContent = Number(elements.pins.value).toLocaleString(text.locale);
+    elements.linesValue.textContent = Number(elements.lines.value).toLocaleString(text.locale);
+    elements.sizeValue.textContent = `${Number(elements.size.value).toLocaleString(text.locale)} ${elements.unit.value}`;
   }
 
   function formatLength(mm, unit, digits = 1) {
     const value = unit === "cm" ? mm / 10 : mm / 25.4;
-    return `${value.toLocaleString("en-US", { maximumFractionDigits: digits })} ${unit}`;
+    return `${value.toLocaleString(text.locale, { maximumFractionDigits: digits })} ${unit}`;
   }
 
   function formatThread(mm, unit) {
     const value = unit === "cm" ? mm / 1000 : mm / 304.8;
-    return `${value.toLocaleString("en-US", { maximumFractionDigits: 0 })} ${unit === "cm" ? "m" : "ft"}`;
+    return `${value.toLocaleString(text.locale, { maximumFractionDigits: 0 })} ${unit === "cm" ? "m" : "ft"}`;
   }
 
   function render(sequence) {
@@ -103,7 +122,7 @@
     context.fillStyle = palette === "blackOnWhite" ? "#2c282c" : "#f7f7f7";
     context.font = "600 16px -apple-system, BlinkMacSystemFont, sans-serif";
     context.textAlign = "center";
-    context.fillText("PIN 1", side / 2, 18);
+    context.fillText(text.pin1, side / 2, 18);
   }
 
   function updateResults(sequence) {
@@ -114,9 +133,9 @@
       rows.push(`<li><span>${step}</span><strong>${core.displayPin(sequence[step - 1])}</strong><span aria-hidden="true">→</span><strong>${core.displayPin(sequence[step])}</strong></li>`);
     }
     elements.steps.innerHTML = rows.join("");
-    elements.shownSteps.textContent = visible.toLocaleString("en-US");
-    elements.totalSteps.textContent = Math.max(0, sequence.length - 1).toLocaleString("en-US");
-    elements.materialPins.textContent = config.pinCount.toLocaleString("en-US");
+    elements.shownSteps.textContent = visible.toLocaleString(text.locale);
+    elements.totalSteps.textContent = Math.max(0, sequence.length - 1).toLocaleString(text.locale);
+    elements.materialPins.textContent = config.pinCount.toLocaleString(text.locale);
     elements.spacing.textContent = formatLength(core.pinSpacing(config.pinCount, config.diameterMM), config.unit, 2);
     const lengthMM = core.threadLength(sequence, config.pinCount, config.diameterMM);
     elements.thread.textContent = formatThread(lengthMM, config.unit);
@@ -134,7 +153,7 @@
     stopWorker();
     const config = settings();
     elements.error.textContent = "";
-    elements.status.textContent = "Preparing the line paths…";
+    elements.status.textContent = text.preparing;
     elements.progress.value = 0;
     elements.progress.max = config.lineCount;
     elements.cancel.disabled = false;
@@ -143,23 +162,23 @@
       const message = event.data;
       if (message.type === "progress") {
         elements.progress.value = message.completed;
-        elements.status.textContent = `Building the pattern: ${message.completed.toLocaleString("en-US")} of up to ${message.total.toLocaleString("en-US")} lines`;
+        elements.status.textContent = fill(text.building, { c: message.completed.toLocaleString(text.locale), t: message.total.toLocaleString(text.locale) });
       } else if (message.type === "complete") {
         currentSequence = message.sequence;
         render(currentSequence);
         updateResults(currentSequence);
         elements.progress.value = config.lineCount;
         const steps = Math.max(0, currentSequence.length - 1);
-        elements.status.textContent = `Pattern ready: ${steps.toLocaleString("en-US")} steps. ${message.hitLineLimit ? "This uses every line you allowed." : "The solver stopped when another line no longer improved the match."}`;
+        elements.status.textContent = `${fill(text.done, { n: steps.toLocaleString(text.locale) })} ${message.hitLineLimit ? text.hitLimit : text.early}`;
         stopWorker();
       } else if (message.type === "error") {
-        elements.error.textContent = `The pattern could not be calculated. ${message.message}`;
-        stopWorker("Conversion stopped.");
+        elements.error.textContent = window.StringArtText ? text.calcError : `${text.calcError} ${message.message}`;
+        stopWorker(text.stopped);
       }
     };
     worker.onerror = () => {
-      elements.error.textContent = "The pattern could not be calculated in this browser. Try reloading the page.";
-      stopWorker("Conversion stopped.");
+      elements.error.textContent = text.workerError;
+      stopWorker(text.stopped);
     };
     const copy = sourcePixels.slice();
     worker.postMessage({
@@ -217,12 +236,12 @@
     if (!file) return;
     elements.error.textContent = "";
     if (/\.(heic|heif)$/i.test(file.name) || /image\/(heic|heif)/i.test(file.type)) {
-      elements.error.textContent = "HEIC is not supported here. Export the photo as JPEG or PNG, then choose it again.";
+      elements.error.textContent = text.heic;
       elements.file.value = "";
       return;
     }
     if (file.type && !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
-      elements.error.textContent = "This image type is not supported. Choose a JPEG, PNG, or WebP file.";
+      elements.error.textContent = text.badType;
       elements.file.value = "";
       return;
     }
@@ -239,10 +258,10 @@
       }
       sourcePixels = pixelsFromImage(image);
       if (typeof image.close === "function") image.close();
-      elements.sourceName.textContent = `${file.name} — centered square crop`;
+      elements.sourceName.textContent = fill(text.crop, { f: file.name });
       scheduleConvert();
     } catch (error) {
-      elements.error.textContent = "This image could not be read. Choose a valid JPEG, PNG, or WebP file. HEIC is not supported.";
+      elements.error.textContent = text.unreadable;
       elements.file.value = "";
     }
   }
@@ -269,7 +288,7 @@
   }
 
   elements.file.addEventListener("change", choosePhoto);
-  elements.cancel.addEventListener("click", () => stopWorker("Conversion stopped. The current preview is still available."));
+  elements.cancel.addEventListener("click", () => stopWorker(text.stoppedKeep));
   elements.unit.addEventListener("change", switchUnit);
   [elements.pins, elements.lines, elements.size, elements.palette].forEach((control) => {
     control.addEventListener("input", () => {

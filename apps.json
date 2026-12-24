@@ -41,7 +41,8 @@
       "apps": [
         "boardcut",
         "pinweave",
-        "kilncost"
+        "kilncost",
+        "stairline"
       ]
     },
     {
@@ -354,6 +355,35 @@
       "seoTitle": "Combwise — Beekeeping Log, Hive Inspections & Varroa Tracker for iPhone",
       "seoDesc": "Log every hive inspection, watch your varroa counts, and keep harvests straight across colonies. Free for two hives, no account — data stays on your device.",
       "template": "hive-inspection-sheet"
+    },
+    "stairline": {
+      "name": "Stairline",
+      "asc": "Stairline",
+      "id": "6820909482",
+      "bg": "#F4EAD8",
+      "accent": "#2C4558",
+      "deep": "#1F3344",
+      "category": "UtilitiesApplication",
+      "catLabel": "Stair stringer calculator",
+      "spineLabel": "Stairs",
+      "seoTitle": "Stairline — Stair Stringer Calculator & Layout for iPhone",
+      "seoDesc": "Enter floor-to-floor rise, tread depth and board width; get riser count, total run, stringer length and where every notch goes on the board. Free calculation, no account — a one-time Pro Lifetime unlock adds PDF export and saved stairs.",
+      "shotExt": "jpg",
+      "shotAlts": [
+        "Stairline side view of a cut stair stringer with rise, run and tread dimensions",
+        "Stairline PDF with the stringer layout and cut list",
+        "Stairline stringer layout in millimeters"
+      ],
+      "feats": [
+        "Riser count picked for you: the fewest risers at 7 3/4 in or less, or set your own",
+        "Side view of the cut stringer with rise, run, riser and tread dimensions",
+        "Board layout: the distance from the square end of the board to each step corner, measured along the notched edge",
+        "Cut list: riser height, tread depth, total run, pitch, step diagonal, stringer length, board left under the notches, and the board length to buy",
+        "Plumb cut at the top and level cut at the floor",
+        "Reference check against IRC R311.7 and AWC DCA 6, with a plain warning when a riser, tread, rise or board depth is out of range",
+        "Inches with fractions or millimeters"
+      ],
+      "featuresLabel": "What you get"
     }
   },
   "guides": {

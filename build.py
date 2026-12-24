@@ -22,7 +22,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-12-22"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-12-24"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -262,7 +262,7 @@ def app_page(key):
     name, sub = a["name"], d["subtitle"]
     shot_ext = a.get("shotExt", "jpg")
     shot_alts = a.get("shotAlts", [f"{name} for iPhone — home screen", f"{name} for iPhone — logging", f"{name} for iPhone — insights and reports"])
-    feats = "".join(f'<li><span class="fm" style="background:{a["accent"]}"></span>{esc(f)}</li>' for f in p["feats"])
+    feats = "".join(f'<li><span class="fm" style="background:{a["accent"]}"></span>{esc(f)}</li>' for f in a.get("feats", p["feats"]))
     pricing = a.get("pricing")
     if key == "pinweave":
         price_html = ('<div class="price"><div><strong>Free</strong>'
@@ -270,6 +270,12 @@ def app_page(key):
                       '<div><strong>Pinweave Pro — one-time purchase</strong>'
                       '<p>Unlock every step after 50 and real-size PDF templates on A4 or Letter paper. No subscription.</p></div></div>')
         price_note = "Free conversion, previews, materials, and steps 1–50; a one-time Pro purchase unlocks later steps and real-size PDF templates"
+    elif key == "stairline":
+        price_html = ('<div class="price"><div><strong>Free</strong>'
+                      '<p>The calculation, both drawings, the cut list and the reference check. No account, no trial clock.</p></div>'
+                      '<div><strong>Stairline Pro Lifetime — one-time purchase</strong>'
+                      '<p>Export the stringer layout and cut list as a PDF, and save stairs to open later. No subscription.</p></div></div>')
+        price_note = "Free calculation and drawings; a one-time Pro Lifetime purchase adds PDF export and saved stairs"
     elif pricing and "weekly" in pricing:
         price_html = ('<div class="price"><div><strong>Free — no piece limit</strong>'
                       '<p>Plan any size project free: the optimizer, the cut diagram, the ordered cut steps, and sheet-image sharing. No account, no trial clock.</p></div>'
@@ -303,6 +309,12 @@ def app_page(key):
             ("Is Pinweave free?", "Converting photos, every preview, the materials list, and steps 1–50 of the guide are free. A one-time Pinweave Pro purchase unlocks every step after 50 and the real-size PDF."),
             ("Does Pinweave upload my photo?", "No. Conversion runs on your iPhone, and your photo is not uploaded."),
             ("Does Pinweave require an account?", "No. Your projects stay on your device."),
+        ]
+    if key == "stairline":
+        faqs = [
+            ("Is Stairline free?", "The calculation, both drawings, the cut list and the reference check are free. A one-time Pro Lifetime purchase adds PDF export and saved stairs. There is no subscription."),
+            ("Does Stairline check building codes?", "It compares your numbers with IRC R311.7 and AWC DCA 6 and warns you when one is out of range. It calculates geometry only and does not guarantee that a design is structurally sound or meets your local code, so check with your building department before you build."),
+            ("Where are my stairs stored?", "On your device. Your measurements and stair names are not sent. There is no account."),
         ]
     if a["category"] == "HealthApplication" and p["disc"]:
         faqs.append((f"Does {name} give medical advice?",
@@ -347,7 +359,7 @@ def app_page(key):
 .mast .wordmark,.mast nav a,footer a,details summary{display:inline-flex;align-items:center;min-height:44px}
 .mast nav a{min-width:44px}.mast .wordmark b{color:#2f6f6e}
 details summary{width:100%}
-''' if key == "pinweave" else "")
+''' if key in ("pinweave", "stairline") else "")
     body = f"""
 <style>
 .band{{background:{a["bg"]};border-bottom:1px solid var(--line)}}
@@ -2949,10 +2961,8 @@ syncPreset();run();
     body = tool_shell("combwise", "Free beekeeping tool", "Bee syrup calculator", "How much sugar to add to your water for 1:1 spring syrup or 2:1 fall syrup — the correct weight-based ratio, with a cup measure for convenience.", calculator, below)
     return page("Bee Syrup Calculator — 1:1 & 2:1 Sugar Syrup for Bees | Softgrove", desc, path, body, ld, f'<meta name="apple-itunes-app" content="app-id={a["id"]}">', "/og/tools-bee-syrup-calculator.png")
 
-def string_art_tool():
-    a = DATA["apps"]["pinweave"]
-    path = "/tools/string-art-generator/"
-    calculator = r'''
+def string_art_calculator():
+    return r'''
 <style>
 .sa-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:start}
 .sa-preview-wrap{min-width:0}.sa-preview-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);background:#f4f1ea}
@@ -2990,6 +3000,12 @@ def string_art_tool():
 <ol id="sa-steps" class="sa-steps" aria-label="First 50 string art steps"></ol>
 <p class="sa-pro-note"><strong>Free guide: steps 1–50.</strong> Steps 51 onward and the real-size PDF template are available in Pinweave Pro as a one-time purchase.</p>
 </div>'''
+
+def string_art_tool():
+    import i18n_stringart  # de / es / fr / ja versions of this tool (2026-12-24); reciprocal hreflang
+    a = DATA["apps"]["pinweave"]
+    path = "/tools/string-art-generator/"
+    calculator = string_art_calculator()
     faq_html, faq_ld = tool_faq([
         ("Does this string art generator upload my photo?", "No. The browser reads, crops, and converts the image on your device. The page contains no code that sends the selected photo to a server."),
         ("Where is pin 1, and which way do the numbers run?", "Pin 1 is at the top of the circle. Pin numbers increase clockwise, matching the default numbering used by Pinweave."),
@@ -3005,11 +3021,12 @@ def string_art_tool():
 <section><h2>How the conversion works</h2><p>The sequence starts at the top pin. At each step, the solver checks the allowed chords from the current pin and chooses the one that most reduces weighted squared error between the target tone and the thread coverage. It avoids nearby pins and the most recently visited pins, and ties resolve to the lower pin number, so the same image and settings produce the same steps.</p></section>
 <section><h2>Questions</h2>{faq_html}</section>
 <p class="app-page-link"><a href="/apps/pinweave/">See Pinweave for iPhone</a></p>
+<p class="fine">Also in {i18n_stringart.language_links("en")}</p>
 {more_tools(path)}'''
     desc = "Free online string art generator with a circular preview, materials estimate, and the first 50 numbered steps. Photos stay in your browser; no upload or sign-up."
     ld = tool_ld("String Art Generator", path, desc, "DesignApplication", faq_ld)
     body = tool_shell("pinweave", "Free browser tool", "String art generator", "Turn a photo into a circular string art pattern with a finished preview, materials estimate, and numbered steps. Free online; your photo stays in this browser.", calculator, below, "web_string_art_generator", "Continue every step in Pinweave", "Convert photos, use every preview and the materials list, and follow steps 1–50 free. A one-time Pinweave Pro purchase unlocks steps 51 onward and real-size PDF templates on A4 or Letter paper.")
-    head = (f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
+    head = (i18n_stringart.hreflang_links(ORIGIN) + f'<meta name="apple-itunes-app" content="app-id={a["id"]}">'
             '<script src="/assets/string-art-core.js" defer></script>'
             '<script src="/assets/string-art.js" defer></script>')
     return page("String Art Generator with Steps — Free Online Pattern Maker | Softgrove", desc, path, body, ld, head, "/og/tools-string-art-generator.png")
@@ -3226,6 +3243,8 @@ def main():
              "/tools/bee-syrup-calculator/": bee_syrup_tool()}
     import i18n_cutplan
     pages.update(i18n_cutplan.pages(sys.modules[__name__]))
+    import i18n_stringart
+    pages.update(i18n_stringart.pages(sys.modules[__name__]))
     pages["/projects/"] = projects_hub()
     for project in FURNITURE["projects"]:
         pages[f'/projects/{project["slug"]}/'] = project_page(project)

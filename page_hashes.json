@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "709ee4898e615e3c",
-  "lastmod": "2026-12-22"
+  "hash": "3b2e2662cf869490",
+  "lastmod": "2026-12-24"
  },
  "/templates/": {
   "hash": "8111c9f10856e9a3",
@@ -24,8 +24,8 @@
   "lastmod": "2026-12-22"
  },
  "/tools/string-art-generator/": {
-  "hash": "ab21e94a2e6e603b",
-  "lastmod": "2026-12-22"
+  "hash": "f294ec03d94016c2",
+  "lastmod": "2026-12-24"
  },
  "/tools/how-to-fold-a-zine/": {
   "hash": "a47a1b64cdfc0383",
@@ -98,6 +98,22 @@
  "/es/optimizador-de-cortes/": {
   "hash": "b20f44d94b60ced7",
   "lastmod": "2026-12-10"
+ },
+ "/de/fadenbild-generator/": {
+  "hash": "cc8cf0851f3686e2",
+  "lastmod": "2026-12-24"
+ },
+ "/es/generador-hilorama-con-fotos/": {
+  "hash": "7cb4a40385e99835",
+  "lastmod": "2026-12-24"
+ },
+ "/fr/tableau-fil-tendu-photo/": {
+  "hash": "e92965f869c054c7",
+  "lastmod": "2026-12-24"
+ },
+ "/ja/string-art-pattern/": {
+  "hash": "ff7e31a6d7bdd144",
+  "lastmod": "2026-12-24"
  },
  "/projects/": {
   "hash": "4125f92c233b23d0",
@@ -184,24 +200,28 @@
   "lastmod": "2026-11-15"
  },
  "/apps/boardcut/": {
-  "hash": "9410af90b24b6f51",
-  "lastmod": "2026-11-02"
+  "hash": "3396beb49fffc1b6",
+  "lastmod": "2026-12-24"
  },
  "/apps/pinweave/": {
-  "hash": "d53a6653b9a9ecc7",
-  "lastmod": "2026-12-22"
+  "hash": "bc2d0d70a63531ae",
+  "lastmod": "2026-12-24"
  },
  "/apps/whetlog/": {
   "hash": "4ce84b65e5ffc531",
   "lastmod": "2026-09-18"
  },
  "/apps/kilncost/": {
-  "hash": "3e1565ff12e59200",
-  "lastmod": "2026-09-18"
+  "hash": "fa1630a1abb4426e",
+  "lastmod": "2026-12-24"
  },
  "/apps/filmrecip/": {
   "hash": "2eccf3132a2eba48",
   "lastmod": "2026-09-18"
+ },
+ "/apps/stairline/": {
+  "hash": "c74749d76ff88f77",
+  "lastmod": "2026-12-24"
  },
  "/templates/eczema-tracker-printable/": {
   "hash": "5bffecdf969d7922",

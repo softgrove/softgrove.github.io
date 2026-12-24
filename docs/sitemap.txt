@@ -23,6 +23,10 @@ https://softgrove.github.io/tools/dough-temperature-calculator/
 https://softgrove.github.io/tools/bee-syrup-calculator/
 https://softgrove.github.io/pt-br/plano-de-corte-mdf/
 https://softgrove.github.io/es/optimizador-de-cortes/
+https://softgrove.github.io/de/fadenbild-generator/
+https://softgrove.github.io/es/generador-hilorama-con-fotos/
+https://softgrove.github.io/fr/tableau-fil-tendu-photo/
+https://softgrove.github.io/ja/string-art-pattern/
 https://softgrove.github.io/projects/
 https://softgrove.github.io/projects/bookshelf/
 https://softgrove.github.io/projects/cabinet/
@@ -49,6 +53,7 @@ https://softgrove.github.io/apps/pinweave/
 https://softgrove.github.io/apps/whetlog/
 https://softgrove.github.io/apps/kilncost/
 https://softgrove.github.io/apps/filmrecip/
+https://softgrove.github.io/apps/stairline/
 https://softgrove.github.io/templates/eczema-tracker-printable/
 https://softgrove.github.io/templates/car-maintenance-log-template/
 https://softgrove.github.io/templates/gout-food-diary-printable/
