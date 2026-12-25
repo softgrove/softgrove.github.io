@@ -16,8 +16,8 @@
   "lastmod": "2026-09-18"
  },
  "/tools/cut-list-optimizer/": {
-  "hash": "77a6a33090dbef8a",
-  "lastmod": "2026-12-10"
+  "hash": "5f63768a9accb36e",
+  "lastmod": "2026-12-24"
  },
  "/tools/": {
   "hash": "d556d77663d078da",
@@ -92,12 +92,32 @@
   "lastmod": "2026-12-22"
  },
  "/pt-br/plano-de-corte-mdf/": {
-  "hash": "9d855903b7e16e31",
-  "lastmod": "2026-12-10"
+  "hash": "31085f8da19f121a",
+  "lastmod": "2026-12-24"
  },
  "/es/optimizador-de-cortes/": {
-  "hash": "b20f44d94b60ced7",
-  "lastmod": "2026-12-10"
+  "hash": "824bc0c06fc3e60f",
+  "lastmod": "2026-12-24"
+ },
+ "/de/zuschnittoptimierung/": {
+  "hash": "8bc1f7a08f7239be",
+  "lastmod": "2026-12-24"
+ },
+ "/fr/optimisation-decoupe-panneau/": {
+  "hash": "2ba1e5b0ffebf410",
+  "lastmod": "2026-12-24"
+ },
+ "/ja/kidori-zu/": {
+  "hash": "ef689ccbad4056ad",
+  "lastmod": "2026-12-24"
+ },
+ "/it/ottimizzazione-taglio-pannelli/": {
+  "hash": "5d1ebc204311fa0a",
+  "lastmod": "2026-12-24"
+ },
+ "/pl/rozkroj-plyt/": {
+  "hash": "8d7f0b235aab1fad",
+  "lastmod": "2026-12-24"
  },
  "/de/fadenbild-generator/": {
   "hash": "cc8cf0851f3686e2",

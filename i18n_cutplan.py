@@ -14,7 +14,7 @@ EN_PATH = "/tools/cut-list-optimizer/"
 LOCALES = {
     "pt-BR": {
         "path": "/pt-br/plano-de-corte-mdf/",
-        "html_lang": "pt-BR", "og_locale": "pt_BR", "num_locale": "pt-BR",
+        "name": "Português", "other": "Outros idiomas", "html_lang": "pt-BR", "og_locale": "pt_BR", "num_locale": "pt-BR",
         "ct": "site_cutplan_ptbr",
         "title": "Plano de corte de MDF online grátis — calculadora de chapas",
         "desc": "Plano de corte de MDF grátis: informe a chapa (2750 × 1850 mm), as peças e a espessura do corte da serra e veja o diagrama, as chapas usadas e o aproveitamento.",
@@ -55,7 +55,7 @@ LOCALES = {
 <section><h2>Medidas de chapa de MDF</h2><p>A medida de 2750 × 1850 mm aparece nas chapas de MDF cru da base de insumos do Orçamentor (SINAPI) e em anúncios de MDF da Eucatex e da Arauco. Também há chapas de 2440 × 1220 mm. A largura varia entre fabricantes e linhas, então confira a medida com o seu fornecedor e digite em Outra medida quando for diferente.</p></section>
 <section><h2>Como ler o resultado</h2><p><strong>Chapas usadas</strong> é o número de chapas que o plano precisa. <strong>Peças</strong> precisa bater com a soma das quantidades da sua lista. <strong>Aproveitamento</strong> é a área das peças dividida pela área de todas as chapas usadas. As sobras reaproveitáveis não entram nessa conta.</p><p>Cada corte é reto, de ponta a ponta, como numa seccionadora ou esquadrejadeira, e entre peças vizinhas fica reservada uma largura de corte. A busca é prática e não prova o mínimo matemático. Use o diagrama para planejar e confira na chapa real.</p></section>
 <section><h2>Perguntas frequentes</h2>{faq}</section>
-<p class="fine">Também em <a href="/es/optimizador-de-cortes/">español</a> e <a href="/tools/cut-list-optimizer/">English</a>.</p>""",
+<p class="fine">{languages}</p>""",
         "faq": [
             ("O plano de corte de MDF é grátis?", "Sim. A calculadora é gratuita, não pede cadastro e não tem limite de peças. O cálculo roda no seu navegador."),
             ("Qual largura de corte da serra devo usar?", "Use a largura que o seu disco realmente remove. Faça um corte de teste e meça. O valor inicial de 3 mm é só um ponto de partida."),
@@ -65,7 +65,7 @@ LOCALES = {
     },
     "es": {
         "path": "/es/optimizador-de-cortes/",
-        "html_lang": "es", "og_locale": "es_ES", "num_locale": "es-ES",
+        "name": "Español", "other": "Otros idiomas", "html_lang": "es", "og_locale": "es_ES", "num_locale": "es-ES",
         "ct": "site_cutplan_es",
         "title": "Optimizador de cortes de tableros online gratis — melamina y MDF",
         "desc": "Optimizador de cortes gratis para tableros de melamina, MDF y aglomerado: indica el tablero, las piezas y el ancho de corte y obtén el despiece y los tableros usados.",
@@ -106,7 +106,7 @@ LOCALES = {
 <section><h2>Medidas de tableros de melamina</h2><p>La medida de 2440 × 1220 mm es la de los tableros de melamina que venden Leroy Merlin y Obramat en España y la que figura en la ficha técnica de melamina de Arauco México. En Perú se venden tableros de melamina de 2440 × 2150 mm (Sodimac) y Arauco fabrica la línea Vesto en 2500 × 1830 mm. Cada fabricante tiene sus formatos, así que confirma la medida con tu proveedor y escríbela en Otra medida si no coincide.</p></section>
 <section><h2>Cómo leer el resultado</h2><p><strong>Tableros usados</strong> es el número de tableros que necesita el despiece. <strong>Piezas</strong> debe coincidir con la suma de cantidades de tu lista. <strong>Aprovechamiento</strong> es el área de las piezas dividida entre el área de todos los tableros usados. Los sobrantes reutilizables no se cuentan.</p><p>Todos los cortes son rectos y de lado a lado, como en una seccionadora o escuadradora, y entre piezas vecinas se reserva un ancho de corte. La búsqueda es práctica y no demuestra el mínimo matemático. Usa el dibujo para planificar y compruébalo sobre el tablero real.</p></section>
 <section><h2>Preguntas frecuentes</h2>{faq}</section>
-<p class="fine">También en <a href="/pt-br/plano-de-corte-mdf/">português</a> y <a href="/tools/cut-list-optimizer/">English</a>.</p>""",
+<p class="fine">{languages}</p>""",
         "faq": [
             ("¿El optimizador de cortes es gratis?", "Sí. Es gratuito, no pide registro y no tiene límite de piezas. El cálculo se hace en tu navegador."),
             ("¿Qué ancho de corte pongo?", "El que realmente se lleva tu disco. Haz un corte de prueba y mídelo. Los 3 mm iniciales son solo un punto de partida."),
@@ -115,6 +115,9 @@ LOCALES = {
         ],
     },
 }
+
+import i18n_cutplan_more  # de / fr / ja / it / pl (2026-12-25)
+LOCALES.update(i18n_cutplan_more.LOCALES)
 
 SOURCES = {  # checked 2026-12-09 via web search; see work_logs/quota_burn_20261209/burn-webtool.md
     "2750x1850": "orcamentor.com/insumos/chapas-de-mdf (SINAPI), madeiramadeira Eucatex/Arauco 1850x2750",
@@ -131,6 +134,11 @@ def hreflang_links(origin):
     return "".join(links)
 
 
+def language_links(current):
+    items = [("en", "English", EN_PATH)] + [(loc, c["name"], c["path"]) for loc, c in LOCALES.items()]
+    return " · ".join(f'<a lang="{loc}" hreflang="{loc}" href="{path}">{name}</a>' for loc, name, path in items if loc != current)
+
+
 def _calculator(b, loc, c):
     import json
     a = b.DATA["apps"]["boardcut"]
@@ -139,6 +147,8 @@ def _calculator(b, loc, c):
     first = c["presets"][0][0].split("x")
     opts = "".join(f'<option value="{v}">{b.esc(t)}</option>' for v, t in c["presets"])
     cfg = json.dumps({"ui": u, "demo": c["demo"], "num": c["num_locale"]}, ensure_ascii=False).replace("</", "<\\/")
+    # long German compound / 10-character Japanese title: keep the h1 inside a 360px screen
+    h1_mobile = f'main h1,h1{{font-size:{c["h1_mobile"]}px!important}}\n' if c.get("h1_mobile") else ""
     return f'''
 <div class="fields">
 <div class="field wide"><label for="preset">{b.esc(c["presets_label"])}</label><select id="preset">{opts}</select></div>
@@ -170,7 +180,7 @@ def _calculator(b, loc, c):
 .part-row{{grid-template-columns:1fr 1fr 1fr;row-gap:8px}}
 .part-row>div:first-child{{grid-column:1/-1}}
 .part-row>button{{grid-column:1/-1;justify-self:start;padding:4px 10px}}
-}}
+{h1_mobile}}}
 </style>
 <script>{b.BOARDCUT_LOGIC_JS}</script>
 <script>window.CUTPLAN={cfg};</script>
@@ -229,7 +239,7 @@ function run(){
  if(parts.some(p=>!(p.width>0)||!(p.height>0))){err.textContent=U.err_part;return}
  let result;
  try{result=BoardcutCalculator.packSheets({sheetWidth:L,sheetHeight:W,kerf,allowRotation:$("#rotation").checked,parts})}
- catch(e){const m=parts.find(p=>!((p.width<=L&&p.height<=W)||($("#rotation").checked&&p.height<=L&&p.width<=W)));err.textContent=t(U.err_fit,{m:m?`${m.name} (${fmt(m.width)} × ${fmt(m.height)} mm).`:""});return}
+ catch(e){const m=parts.find(p=>!((p.width<=L&&p.height<=W)||($("#rotation").checked&&p.height<=L&&p.width<=W)));err.textContent=t(U.err_fit,{m:m?`${m.name} (${fmt(m.width)} × ${fmt(m.height)} mm)${C.num==="ja-JP"?"。":"."}`:""});return}
  let partArea=0;for(const sh of result.sheets)for(const p of sh.placements)partArea+=p.sourceWidth*p.sourceHeight;
  $("#yield-pct").textContent=result.yieldPercent.toLocaleString(C.num,{maximumFractionDigits:1,minimumFractionDigits:1})+"%";
  $("#sheets-used").textContent=String(result.sheets.length);
@@ -264,6 +274,7 @@ def _localize_chrome(html, loc):
                   ('an independent app studio.', 'um estúdio independente de apps.'), ('>App Store developer page</a>', '>Página do desenvolvedor na App Store</a>')],
         "es": [('>Free tools</a>', '>Herramientas</a>'), ('>Free templates</a>', '>Plantillas</a>'),
                ('an independent app studio.', 'un estudio independiente de apps.'), ('>App Store developer page</a>', '>Página del desarrollador en el App Store</a>')],
+        **i18n_cutplan_more.CHROME,
     }[loc]
     for a, b_ in words:
         html = html.replace(a, b_)
@@ -276,7 +287,7 @@ def pages(b):
     for loc, c in LOCALES.items():
         a = b.DATA["apps"]["boardcut"]
         faq_html, faq_ld = b.tool_faq(c["faq"])
-        below = c["below"].replace("{faq}", faq_html)
+        below = c["below"].replace("{faq}", faq_html).replace("{languages}", f'{c["other"]}: {language_links(loc)}')
         body = b.tool_shell("boardcut", c["eyebrow"], c["h1"], c["lede"], _calculator(b, loc, c), below, c["ct"], c["cta_h"], c["cta_body"])
         body = _localize_badge(body, c)
         ld = {"@context": "https://schema.org", "@graph": [

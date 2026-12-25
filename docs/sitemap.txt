@@ -23,6 +23,11 @@ https://softgrove.github.io/tools/dough-temperature-calculator/
 https://softgrove.github.io/tools/bee-syrup-calculator/
 https://softgrove.github.io/pt-br/plano-de-corte-mdf/
 https://softgrove.github.io/es/optimizador-de-cortes/
+https://softgrove.github.io/de/zuschnittoptimierung/
+https://softgrove.github.io/fr/optimisation-decoupe-panneau/
+https://softgrove.github.io/ja/kidori-zu/
+https://softgrove.github.io/it/ottimizzazione-taglio-pannelli/
+https://softgrove.github.io/pl/rozkroj-plyt/
 https://softgrove.github.io/de/fadenbild-generator/
 https://softgrove.github.io/es/generador-hilorama-con-fotos/
 https://softgrove.github.io/fr/tableau-fil-tendu-photo/
