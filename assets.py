@@ -155,6 +155,10 @@ def main():
     for slug, t in DATA["templates"].items():
         jobs.append((f"templates-{slug}", t["h1"], "Free PDF download",
                      [DATA["apps"][t["app"]]["accent"]]))
+    from i18n_skinote import LOCALES
+    diaries = {c["path"].strip("/").replace("/", "-"): c for c in LOCALES.values()}
+    for name, c in diaries.items():
+        jobs.append((name, c["h1"], c["eyebrow"], [DATA["apps"]["skinote"]["accent"]]))
     og_names = set(sys.argv[2:]) if len(sys.argv) > 2 and sys.argv[1] == "--og" else set()
     if og_names:
         known = {name for name, _, _, _ in jobs}
@@ -163,7 +167,11 @@ def main():
             raise SystemExit("unknown OG job(s): " + ", ".join(missing))
         jobs = [job for job in jobs if job[0] in og_names]
     for name, title, sub, chips in jobs:
-        src = tmp / f"{name}.html"; src.write_text(og_html(title, sub, chips))
+        src = tmp / f"{name}.html"
+        html = og_html(title, sub, chips)
+        if name in diaries:
+            html = html.replace(FONT, "").replace("max-width:15ch", "max-width:100%")
+        src.write_text(html)
         chrome([f"--screenshot={og_dir / (name + '.png')}", "--window-size=1200,630", f"file://{src}"])
         print("og:", name)
     if og_names:

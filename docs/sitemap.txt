@@ -32,6 +32,8 @@ https://softgrove.github.io/de/fadenbild-generator/
 https://softgrove.github.io/es/generador-hilorama-con-fotos/
 https://softgrove.github.io/fr/tableau-fil-tendu-photo/
 https://softgrove.github.io/ja/string-art-pattern/
+https://softgrove.github.io/de/neurodermitis-tagebuch-vorlage/
+https://softgrove.github.io/ja/atopy-kiroku-sheet/
 https://softgrove.github.io/projects/
 https://softgrove.github.io/projects/bookshelf/
 https://softgrove.github.io/projects/cabinet/

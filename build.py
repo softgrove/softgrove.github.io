@@ -14,6 +14,7 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 - OG images are PNG (SVG breaks X/Slack unfurls)
 """
 import sys, json, re, hashlib, datetime, pathlib, shutil, html as htmlmod
+import i18n_skinote
 import visit_summary
 
 ROOT = pathlib.Path(__file__).parent
@@ -22,7 +23,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-12-24"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2026-12-26"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -338,6 +339,7 @@ def app_page(key):
     if key == "skinote":
         tpl_html += (f'<p class="tpl-link">Seeing your dermatologist? '
                      f'<a href="/templates/{visit_summary.SLUG}/">{visit_summary.LINK}</a></p>')
+        tpl_html += f'<p class="tpl-link">Weekly eczema diary · {i18n_skinote.language_links()}</p>'
     if key == "pinweave":
         tpl_html += ('<p class="tpl-link">Try it first: '
                      '<a href="/tools/string-art-generator/">free string art generator in your browser</a>.</p>')
@@ -856,6 +858,8 @@ def template_page(slug):
     ct = "site_tpl_" + slug.replace("-", "_")  # App Analytics campaign token, same scheme as the tool pages
     extra = template_extras(t)
     related = template_related(slug, t["app"])
+    if slug in (visit_summary.SLUG, "eczema-itch-diary"):
+        related += f'<p class="fine">Weekly eczema diary · {i18n_skinote.language_links()}</p>'
     faq_heading = t.get("faq_heading", "Questions")
     cta_heading = t.get("cta_heading", "Want the log to analyze itself?")
     cta_body = t.get("cta_body", f'{a["name"]} for iPhone tracks the same things in seconds and shows you the patterns — free core, no account, and everything stays on your device.')
@@ -3144,6 +3148,8 @@ def llms_txt(paths):
     lines += ["", "## Free printable templates (PDF, no sign-up)"]
     for slug, t in DATA["templates"].items():
         lines.append(f"- [{t['h1']}]({ORIGIN}/templates/{slug}/): {t['desc']}")
+    for c in i18n_skinote.LOCALES.values():
+        lines.append(f"- [{c['h1']}]({ORIGIN}{c['path']}): {c['desc']}")
     lines += ["", "## Workshop guides (woodworking & sharpening)"]
     for slug, g in DATA.get("guides", {}).items():
         lines.append(f"- [{g['h1']}]({ORIGIN}/guides/{slug}/): {g['desc']}")
@@ -3245,6 +3251,7 @@ def main():
     pages.update(i18n_cutplan.pages(sys.modules[__name__]))
     import i18n_stringart
     pages.update(i18n_stringart.pages(sys.modules[__name__]))
+    pages.update(i18n_skinote.pages(sys.modules[__name__]))
     pages["/projects/"] = projects_hub()
     for project in FURNITURE["projects"]:
         pages[f'/projects/{project["slug"]}/'] = project_page(project)

@@ -1,0 +1,68 @@
+main.wrap { max-width: 1060px }
+.tp-hero h1 { font-size: clamp(30px, 5vw, 52px) }
+.tp-hero p, .privacy, ol, details, .app-cta { max-width: 732px }
+.privacy { color: var(--muted); margin-top: 12px }
+.prev { background: white; border: 1px solid var(--line); border-top: 3px solid var(--teal);
+  border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 5%) }
+table { width: 100%; table-layout: fixed; border-collapse: collapse }
+th, td { text-align: left; padding: 6px; vertical-align: top }
+th { vertical-align: bottom; line-height: 1.4 }
+th:first-child, th:nth-child(2) { width: 12% }
+th:nth-child(3), th:nth-child(4) { width: 17% }
+.scale { display: block; white-space: nowrap }
+td label, td textarea { margin: 0 }
+td textarea, select { padding: 8px; font: inherit; font-weight: 400; line-height: 1.5; min-height: 66px }
+textarea { field-sizing: content; min-height: 66px }
+.visit textarea { min-height: 6em }
+select { width: 100%; background: white; border: 1px solid var(--muted); border-radius: 8px; color: inherit }
+.dl:not([hidden]) { display: flex; gap: 14px; align-items: center; flex-wrap: wrap }
+h2.sec { font-size: 29px; margin: 60px 0 18px }
+ol.howto { padding-left: 22px; display: grid; gap: 12px }
+.app-cta { margin: 64px 0 16px; border: 1px solid var(--line); border-radius: 14px;
+  padding: clamp(18px, 4vw, 30px); display: flex; flex-wrap: wrap; gap: 20px;
+  align-items: center; justify-content: space-between }
+.app-cta h3 { font-size: 26px; text-wrap: balance }
+.app-cta p { max-width: 46ch; margin-top: 6px }
+:lang(ja):is(h1,h2,h3) { word-break: auto-phrase; line-height: 1.4; text-wrap: balance }
+@media screen {
+  #visit-summary h2, .note { display: none }
+  td label > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+}
+@media screen and (width < 900px) {
+  thead { display: none }
+  table, tbody, td { display: block }
+  tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  tr + tr { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line) }
+  td { padding: 0 }
+  td:nth-child(n+5) { grid-column: 1 / -1 }
+  td label > span:last-of-type, td:first-child .day {
+    display: block; position: static; width: auto; height: auto; clip-path: none; overflow: visible
+  }
+  .scale { display: inline-block }
+  :lang(de).scale { margin-left: .25em }
+  td:first-child .day { color: var(--muted); margin-bottom: 8px }
+  td:nth-child(2) { align-self: end }
+  td textarea, select { min-height: 46px; margin-top: 4px }
+  select { height: 46px }
+}
+@media screen and (width < 480px) {
+  main.wrap { padding-inline: 16px }
+  .tp-hero h1 { font-size: clamp(25px, 7.7vw, 34px) }
+  .app-cta h3 { font-size: 22px }
+  td:nth-child(3), td:nth-child(4) { grid-column: 1 / -1 }
+  .btn { padding-inline: 12px }
+}
+@page { size: A4 portrait; margin: 14mm 12mm }
+@media print {
+  #visit-summary h2 { font-size: 19pt; margin-bottom: 6mm }
+  td label, textarea, select { display: none }
+  th, td { border: 1px solid #555; font-size: 10pt; padding: 1.6mm; overflow-wrap: anywhere }
+  th { font-size: 9pt }
+  th:first-child { width: 14% }
+  th:nth-child(2) { width: 13% }
+  td { height: 24mm }
+  tr { break-inside: avoid }
+  .note { white-space: pre-wrap; overflow-wrap: anywhere }
+  .visit { break-after: avoid }
+  .visit + .note { min-height: 30mm; border: 1px solid #555; padding: 2mm; font-size: 11pt }
+}
