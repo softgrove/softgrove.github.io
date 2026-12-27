@@ -1065,10 +1065,10 @@
       "app": "whetlog",
       "keyword": "whetstone grit progression",
       "h1": "Whetstone Grit Progression: Which Stones, in What Order",
-      "title": "Whetstone Grit Progression Guide: Bands, Order & When to Skip",
-      "desc": "How to sequence whetstone grits for kitchen knives: what each grit band does, common progressions from repair to polish, when a single 1000 stone is enough, and how to know when to move up.",
+      "title": "Whetstone Grit Progression: Start Low, Finish High",
+      "desc": "Start with the lower grit and finish with the higher one. Which grit to start on for a dull, chipped or lightly worn kitchen knife, common sequences like 1000 → 6000, and when to move up.",
       "lede": "Grit numbers invite collecting: if 1000 is good, surely 8000 is better, and a twelve-stone ladder is best. In practice most edges are made on one or two stones, and the order matters more than the count. The useful question is not which grits to own but which job each stone in the sequence is doing.",
-      "answer": "Most kitchen-knife sharpening is covered by a medium stone around 1000 grit, followed by an optional finisher in the 3000–6000 range. Start lower — roughly 220–600 — only to repair chips or reset a very dull bevel, and add 8000-plus polishing grits only when the knife's work benefits from a refined edge. Move to the next stone once the current one has raised an even burr along the full length of the edge.",
+      "answer": "Start with the lower grit and work up to the higher one. Most kitchen-knife sharpening is covered by a medium stone around 1000 grit, followed by an optional finisher in the 3000–6000 range. Start lower — roughly 220–600 — only to repair chips or reset a very dull bevel, and add 8000-plus polishing grits only when the knife's work benefits from a refined edge. Move to the next stone once the current one has raised an even burr along the full length of the edge.",
       "sections": [
         {
           "h2": "What each grit band actually does",
@@ -1083,6 +1083,18 @@
             "Fine (3000–6000) — refining the edge for cleaner slicing",
             "Extra fine (8000+) — polishing; a mirror bevel and a very keen apex",
             "Strop — final burr removal and alignment after the stones"
+          ]
+        },
+        {
+          "h2": "Which grit to start on",
+          "body": [
+            "Always go from the lower number to the higher number, but you do not have to begin at the lowest stone you own. Look at the edge and start at the finest grit that can still fix the problem. Starting coarser than necessary removes steel you did not need to lose."
+          ],
+          "bullets": [
+            "Chipped edge or broken tip — start around 140–220",
+            "Very dull, slides off a tomato skin — start around 400",
+            "Dull but still cuts — start around 1000",
+            "Sharp but losing its bite — go straight to the finisher, 3000–6000, or a strop"
           ]
         },
         {
@@ -1115,6 +1127,10 @@
         }
       ],
       "faq": [
+        [
+          "Do you start with a higher or lower grit whetstone?",
+          "Start with the lower grit. Low numbers are coarse and reshape the edge; high numbers are fine and only smooth the scratches left by the stone before. Working from high to low would undo the polish with every step. For routine sharpening, that usually means starting at 1000."
+        ],
         [
           "What grit whetstone should a beginner buy first?",
           "A medium stone around 1000 grit is the standard first purchase. It is coarse enough to restore a dull kitchen knife in one session and fine enough to leave a very usable edge on its own. A finisher in the 3000–6000 range is a sensible second stone; coarse repair stones can wait until you actually have a chip to fix."
@@ -3109,7 +3125,9 @@
       "pdf_fields": [
         "Project name",
         "Date"
-      ]
+      ],
+      "cta_heading": "Turn the list into a sheet layout",
+      "cta_body": "Boardcut for iPhone takes the same parts, adds your sheet size and saw kerf, and draws where each piece is cut. Planning is free with no piece limit, and no account is needed."
     },
     "woodworking-cut-list": {
       "app": "boardcut",
@@ -3266,7 +3284,106 @@
       "pdf_fields": [
         "Project name",
         "Plywood type, thickness & sheet size"
-      ]
+      ],
+      "sections": [
+        {
+          "h2": "A filled-in example: a small bookcase from one sheet",
+          "body": [
+            "Say you need two sides at 11 1/4 × 47 1/2 in and five shelves at 11 1/4 × 30 in, all from one 48 × 96 in sheet with a 1/8 in saw kerf. By area the parts cover about 19.1 of the sheet's 32 square feet, so one sheet looks easy. The diagram shows whether they really fit, and what is left.",
+            "Every part shares the 11 1/4 in width, so rip the sheet into three 96 in strips first, then crosscut each strip. The notes below are what would go on the template."
+          ],
+          "bullets": [
+            "Strip 1: both sides, end to end. 47 1/2 + 1/8 + 47 1/2 = 95 1/8 in, leaving 7/8 in of waste.",
+            "Strip 2: three shelves. Three cuts at 30 in plus three kerfs use 90 3/8 in, leaving a 5 5/8 in piece.",
+            "Strip 3: two shelves. After two kerfs a 35 3/4 in piece remains, long enough for one spare shelf.",
+            "Offcut to save: the uncut side of the sheet, 13 7/8 × 96 in after three rip kerfs."
+          ]
+        },
+        {
+          "h2": "What order to write the cuts in",
+          "body": [
+            "Draw full-length rips before crosscuts. Long rips turn an awkward sheet into strips you can handle, and parts of the same width come off one fence setting, so they match each other. Number the cuts in the layout notes column in the order you will make them.",
+            "Mark the grain direction on any part where it shows, and do not rotate those parts to save space. If the factory edges are damaged, trim them first and write the trimmed size at the top of the sheet: a plan drawn for 48 in will not fit on 47 3/4 in."
+          ]
+        }
+      ],
+      "reference": [
+        {
+          "h2": "How many strips fit across a 48 in sheet",
+          "intro": "The common surprise when a layout is drawn without kerf. These counts assume a full 48 in width, a 1/8 in kerf between strips, and no edge trim.",
+          "columns": [
+            "Strip width",
+            "Without kerf",
+            "With 1/8 in kerf",
+            "Width left over"
+          ],
+          "rows": [
+            [
+              "6 in",
+              "8",
+              "7",
+              "5 1/4 in"
+            ],
+            [
+              "5 7/8 in",
+              "8",
+              "8",
+              "1/8 in"
+            ],
+            [
+              "8 in",
+              "6",
+              "5",
+              "7 1/2 in"
+            ],
+            [
+              "7 7/8 in",
+              "6",
+              "6",
+              "1/8 in"
+            ],
+            [
+              "12 in",
+              "4",
+              "3",
+              "11 3/4 in"
+            ],
+            [
+              "11 7/8 in",
+              "4",
+              "4",
+              "1/8 in"
+            ],
+            [
+              "16 in",
+              "3",
+              "2",
+              "15 7/8 in"
+            ],
+            [
+              "15 7/8 in",
+              "3",
+              "3",
+              "1/8 in"
+            ],
+            [
+              "24 in",
+              "2",
+              "1",
+              "24 in"
+            ],
+            [
+              "23 7/8 in",
+              "2",
+              "2",
+              "1/8 in"
+            ]
+          ],
+          "note": "If a part can be 1/8 in narrower, one more strip often fits. Measure your own blade's kerf and the real sheet width before relying on a count this tight."
+        }
+      ],
+      "cta_heading": "Let the diagram draw itself",
+      "cta_body": "Enter your sheets, parts and saw kerf in Boardcut for iPhone and it draws the cutting diagram for you. Planning is free with no piece limit, and no account is needed."
     },
     "mileage-log-printable": {
       "app": "motorlog",
@@ -4784,6 +4901,29 @@
           "body": [
             "Visible eczema and itch do not always move together. Itch often spikes in the evening and at night, after exercise, or during stressful weeks, while the skin looks the same. A diary that only records how the skin looked misses the pattern. Scoring itch on a simple 0–10 scale at a few fixed points — morning, afternoon, evening, night — turns 'it has been bad lately' into a line your dermatologist can read, and shows whether a change in routine actually helped.",
             "Record the context without judging it. 'Wool sweater', 'hot shower', 'gym', 'deadline', 'new detergent' are observations. Over two or three weeks, the ones that keep appearing beside high scores are worth discussing with your clinician; the sheet does not decide what they mean."
+          ]
+        },
+        {
+          "h2": "An example of two filled-in rows",
+          "body": [
+            "These rows are made up to show the level of detail that helps. Short, plain notes are enough."
+          ],
+          "bullets": [
+            "Mar 4 · evening · itch 6 · inner elbows · scratched, no sleep lost · wool sweater all day · moisturized late",
+            "Mar 5 · 2 a.m. · itch 8 · inner elbows and neck · scratched, about 1 hour awake · room felt hot · changed the bedding next day"
+          ]
+        },
+        {
+          "h2": "Turn two weeks of rows into a few lines for your appointment",
+          "body": [
+            "A clinician has a few minutes to read, so summarize before you go. Count from the sheet instead of estimating, and bring the sheets too in case they want the detail."
+          ],
+          "bullets": [
+            "How many nights itch woke you, out of the nights you recorded",
+            "Your usual score and your highest score, with the time of day each tended to happen",
+            "The body areas that came up most often",
+            "Anything written beside several high scores, described as something you noticed and not as a cause",
+            "Products you started, stopped or ran out of, with dates"
           ]
         }
       ],
