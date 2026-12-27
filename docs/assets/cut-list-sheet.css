@@ -1,0 +1,53 @@
+.tp-hero { padding: clamp(24px, 4vw, 48px) 0 0 }
+.tp-hero h1 { margin: 6px 0 12px; max-width: 20ch; text-wrap: balance }
+.tp-hero .lede { max-width: 62ch }
+.tp-hero .blank { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
+#cl-tool { margin-top: 12px; padding: clamp(14px, 3vw, 24px) }
+.cl-top { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; margin-bottom: 8px }
+.cl-project { flex: 1 1 240px }
+#cl-tool label { font-size: 13px; font-weight: 600 }
+#cl-tool fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 16px }
+#cl-tool legend { font-size: 13px; font-weight: 600 }
+#cl-tool fieldset label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; font-weight: 400 }
+#cl-tool input:not([type=radio]), #cl-tool select {
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 3px; padding: 8px 10px;
+  border: 1px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 400;
+}
+#cl-tool input[type=radio] { width: 20px; height: 20px; margin: 0 }
+#cl-tool [aria-invalid=true] { border: 2px solid #a3261d }
+.cl-row {
+  display: grid; gap: 8px; align-items: end; padding: 14px 0; border-top: 1px solid var(--line);
+  grid-template-columns: 2fr 1fr 1fr 1fr .7fr 1.5fr;
+}
+.cl-notes { grid-column: 1 / -2 }
+#cl-tool button { font: inherit; min-height: 44px; cursor: pointer }
+#cl-tool button:not(.btn) { padding: 0 4px; border: 0; background: none; color: var(--ink); text-decoration: underline }
+.cl-remove { justify-self: end }
+#cl-tool .btn { border: 1px solid var(--ink) }
+#cl-tool .btn.alt { background: #fff; color: var(--ink) }
+#cl-status { color: #a3261d; font-weight: 600 }
+#cl-status:empty { display: none }
+.cl-note { font-size: 14px; color: var(--muted) }
+#cl-tool[hidden], #cl-paper[hidden] { display: none }
+@media (max-width: 640px) {
+  .cl-row { grid-template-columns: repeat(6, 1fr) }
+  .cl-row label { grid-column: span 2 }
+  .cl-row .cl-name, .cl-row .cl-notes { grid-column: 1 / -1 }
+  .cl-row label:nth-of-type(6) { grid-column: span 4 }
+  .cl-remove { grid-column: 1 / -1 }
+}
+@media print {
+  @page { margin: 14mm }
+  body { background: #fff; color: #000 }
+  header, footer, main > :not(#cl-paper) { display: none !important }
+  main.wrap { padding: 0; max-width: none }
+  #cl-paper, #cl-paper[hidden] { display: block; font: 10.5pt/1.35 sans-serif }
+  #cl-paper h2 { font-size: 18pt; margin: 0 }
+  #cl-paper table { width: calc(100% - 2px); border-collapse: collapse; margin: 10pt 0 }
+  #cl-paper thead { display: table-header-group }
+  #cl-paper tr { break-inside: avoid }
+  #cl-paper th, #cl-paper td { border: 1px solid #000; padding: 5pt 5pt; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+  #cl-paper td { height: 22pt }
+  #cl-paper th:first-child { width: 22% }
+  #cl-paper th:nth-child(7) { width: 24% }
+}

@@ -15,6 +15,7 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 """
 import sys, json, re, hashlib, datetime, pathlib, shutil, html as htmlmod
 import i18n_skinote
+import cut_list_sheet
 import visit_summary
 
 ROOT = pathlib.Path(__file__).parent
@@ -870,6 +871,9 @@ def template_page(slug):
         intro = visit_summary.render(t, pdf)
         font = ""  # Keep third-party requests off the page where people enter health notes.
         head = '<script src="/assets/visit-summary.js" defer></script>'
+    elif slug == cut_list_sheet.SLUG:
+        intro = cut_list_sheet.render(t, pdf)
+        head += '<script src="/assets/cut-list-sheet.js" defer></script>'
     else:
         intro = f"""<div class="tp-hero">
 <p class="eyebrow">Free template · PDF · US Letter</p>
@@ -1530,9 +1534,28 @@ function rowHTML(name,l,w,qty){
 function escAttr(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function addPart(name,l,w,qty){const d=document.createElement("div");d.innerHTML=rowHTML(name,l,w,qty);const row=d.firstElementChild;row.querySelector(".danger").addEventListener("click",()=>{if(partWrap.children.length>1)row.remove()});partWrap.append(row)}
-addPart("Side panel",24,18,2);
-addPart("Shelf",30,11.5,3);
-addPart("Back panel",46,22,1);
+// A list sent over from /templates/woodworking-cut-list/ (cut-list-sheet.js). Used once.
+function takeSentList(){
+ try{
+  const sent=JSON.parse(sessionStorage.getItem("softgrove.layout"));
+  sessionStorage.removeItem("softgrove.layout");
+  return sent&&Array.isArray(sent.parts)&&sent.parts.length?sent:null;
+ }catch{return null}
+}
+const sent=takeSentList();
+if(sent){
+ if(sent.unit==="mm"){
+  unit="mm";
+  document.querySelector("input[name='unit'][value='mm']").checked=true;
+  $("#sheet-l").value=2440;$("#sheet-w").value=1220;$("#kerf").value=3;
+  document.querySelectorAll(".u").forEach(s=>s.textContent="mm");
+ }
+ sent.parts.forEach((p,i)=>addPart(p.name||("Part "+(i+1)),Number(p.length),Number(p.width),Number(p.qty)));
+}else{
+ addPart("Side panel",24,18,2);
+ addPart("Shelf",30,11.5,3);
+ addPart("Back panel",46,22,1);
+}
 $("#add-part").addEventListener("click",()=>addPart("Part "+(partWrap.children.length+1),unit==="mm"?300:12,unit==="mm"?300:12,1));
 
 // Unit toggle converts every number already on the form so a layout entered in

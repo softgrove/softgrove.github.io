@@ -3131,10 +3131,10 @@
     },
     "woodworking-cut-list": {
       "app": "boardcut",
-      "h1": "Free Woodworking Cut List Template for Sheet Goods",
-      "title": "Woodworking Cut List Template — Free Sheet Goods PDF",
-      "desc": "Free woodworking cut list template PDF for plywood and MDF: list finished sizes, quantities and grain, sketch a sheet layout, then open the cut list optimizer.",
-      "answer": "This free, one-page woodworking cut list template is designed for plywood, MDF and other sheet goods. The PDF combines a parts table for names, finished dimensions, quantity and grain direction with a blank 4×8 grid for sketching a sheet layout. Use the grid as a planning sketch, then verify every dimension, kerf and stock size before cutting.",
+      "h1": "Printable Woodworking Cut List",
+      "title": "Printable Wood Cut List — Fill In Online, Free PDF",
+      "desc": "Free printable wood cut list: type in parts, sizes, quantity and grain, then print or save as PDF. Or download a blank sheet. Inches or mm, no sign-up.",
+      "answer": "Type in your parts and print the list or save it as a PDF. You can also download it as a CSV, or see how the parts fit on plywood sheets. Free, no sign-up.",
       "columns": [
         "Part",
         "W (in)",
@@ -3156,18 +3156,16 @@
         26
       ],
       "howto": [
-        "Print one page per sheet of plywood or panel material you plan to cut.",
-        "List every part you need from this sheet in the table: name, width, length, thickness, and quantity.",
-        "Record whether each part has a required grain orientation. Write the direction in Notes; a Yes or No mark alone does not specify which edge the grain follows.",
-        "Use the blank 4×8 grid below the table to sketch a rough layout: draw rectangles to represent each part and check whether the arrangement leaves avoidable gaps.",
-        "Verify actual sheet size, each finished part dimension, grain orientation and kerf on a dimensioned plan before transferring the layout to the stock."
+        "Add one row per part: name, finished length, width, thickness and quantity. Fractions such as 23 3/4 work, in inches or mm.",
+        "Set the grain only where it matters. “Along length” means the grain runs along the part’s length.",
+        "Choose “Print or save as PDF”. The printed list has a tick box for each part and empty rows for changes in the shop.",
+        "To see how many sheets you need, choose “Lay out on sheets”. Your parts open in the free cut list optimizer, where you set the sheet size and kerf."
       ],
       "howto_names": [
-        "Print one page per sheet",
-        "List all parts for this sheet",
-        "Note grain requirements",
-        "Sketch the layout on the grid",
-        "Transfer to the real sheet"
+        "Add your parts",
+        "Mark the grain where it matters",
+        "Print or save as PDF",
+        "Lay the parts out on sheets"
       ],
       "sections": [
         {
@@ -3178,10 +3176,10 @@
           ]
         },
         {
-          "h2": "When to move from the printable to a cut list optimizer",
+          "h2": "From cut list to cutting diagram",
           "body": [
-            "The blank grid is useful for a manual sketch and for checking whether the project has an obvious arrangement. It is not an exact-scale cutting diagram and does not calculate kerf, grain constraints, yield or cut order.",
-            "Enter the finished dimensions and quantities in the free cut list optimizer (cut list optimiser in UK spelling) linked below. It has no part limit, works in mm or inches and allows rotation. Use Boardcut for iPhone when grain-direction locks or a saved PDF plan are required."
+            "A cut list says what to cut. A cutting diagram shows where each part sits on the sheet. “Lay out on sheets” sends your names, sizes and quantities to the free cut list optimizer (cut list optimiser in UK spelling), which draws the sheets with your saw kerf included.",
+            "The optimizer uses one sheet size per run and may rotate any part, so it ignores the grain setting. Lay out each material and thickness as its own list. For grain locks or a saved PDF plan, use Boardcut for iPhone."
           ]
         },
         {
@@ -3195,24 +3193,28 @@
       ],
       "faq": [
         [
-          "Is this woodworking cut list template free?",
-          "Yes. The PDF is free to download and print without signup or email."
+          "Is this printable cut list free?",
+          "Yes. Fill it in, print it or save it as a PDF without signing up. The blank PDF is free too."
+        ],
+        [
+          "Where is my list saved?",
+          "In this browser on this device. It isn’t sent to us. Clearing your browser data or choosing “Clear list” removes it, so save a PDF or CSV of any list you want to keep."
+        ],
+        [
+          "Can I open the cut list in Excel or Google Sheets?",
+          "Yes. Choose “Download CSV” and open the file in Excel, Google Sheets or Numbers."
         ],
         [
           "Can I use the cut list for plywood, MDF and melamine?",
           "Yes. Record the material and thickness for each part, and plan each non-interchangeable stock type separately. Enter the actual sheet dimensions rather than assuming every product has the same usable size."
         ],
         [
-          "Is the 4×8 grid drawn to exact scale?",
-          "No. It is a proportional planning grid for a nominal 4×8 sheet. Write the actual stock dimensions on the page and use a dimensioned cutting diagram before cutting."
-        ],
-        [
           "Should cut list dimensions include saw kerf?",
           "No. Record finished part dimensions in the table and apply the measured blade kerf between parts in the layout. Keep edge-trim allowances with the stock dimensions."
         ],
         [
-          "Can Boardcut turn this parts list into a cutting diagram?",
-          "Yes. Boardcut for iPhone turns part and stock dimensions into a cutting diagram with kerf, grain direction, sheet count, yield and ordered cut steps. Planning is free with no piece limit; export and saved-offcut features are in Pro."
+          "Is the 4×8 grid on the blank PDF drawn to exact scale?",
+          "No. It is a proportional planning grid for a nominal 4×8 sheet. Write the actual stock dimensions on the page and use a dimensioned cutting diagram before cutting."
         ]
       ],
       "faq_heading": "Woodworking cut list template FAQ",
