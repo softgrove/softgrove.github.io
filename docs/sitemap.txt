@@ -106,6 +106,7 @@ https://softgrove.github.io/templates/tire-pressure-rotation-log/
 https://softgrove.github.io/templates/pet-weight-tracker/
 https://softgrove.github.io/templates/sourdough-starter-feeding-log/
 https://softgrove.github.io/templates/hive-inspection-sheet/
+https://softgrove.github.io/templates/heart-string-art-pattern/
 https://softgrove.github.io/guides/cut-list-optimizer/
 https://softgrove.github.io/guides/sheet-goods-cutting-layout/
 https://softgrove.github.io/guides/plywood-cut-calculator/

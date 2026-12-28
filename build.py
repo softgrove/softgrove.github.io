@@ -16,6 +16,7 @@ SEO/GEO decisions (playbook: reference-claude-code-lp-seo-playbook):
 import sys, json, re, hashlib, datetime, pathlib, shutil, html as htmlmod
 import i18n_skinote
 import cut_list_sheet
+import heart_string_art
 import visit_summary
 
 ROOT = pathlib.Path(__file__).parent
@@ -344,6 +345,8 @@ def app_page(key):
     if key == "pinweave":
         tpl_html += ('<p class="tpl-link">Try it first: '
                      '<a href="/tools/string-art-generator/">free string art generator in your browser</a>.</p>')
+        tpl_html += (f'<p class="tpl-link">No photo in mind? Start with the '
+                     f'<a href="/templates/{heart_string_art.SLUG}/">free printable heart pattern</a>.</p>')
     guide_cards = "".join(
         f'<a class="guide-card" href="/guides/{slug}/"><span class="eyebrow">{esc(g["keyword"])}</span>'
         f'<strong class="serif">{esc(g["h1"])}</strong><span>{esc(g["desc"])}</span></a>'
@@ -874,6 +877,8 @@ def template_page(slug):
     elif slug == cut_list_sheet.SLUG:
         intro = cut_list_sheet.render(t, pdf)
         head += '<script src="/assets/cut-list-sheet.js" defer></script>'
+    elif slug == heart_string_art.SLUG:
+        intro = heart_string_art.render(t, pdf)
     else:
         intro = f"""<div class="tp-hero">
 <p class="eyebrow">Free template · PDF · US Letter</p>
@@ -923,7 +928,7 @@ ol.howto{{padding-left:22px;display:grid;gap:12px;font-size:16.5px;max-width:62c
 <main class="wrap">
 {intro}
 {extra}
-<h2 class="sec serif">How to use this sheet</h2>
+<h2 class="sec serif">{esc(t.get("howto_heading", "How to use this sheet"))}</h2>
 <ol class="howto">{steps}</ol>
 <h2 class="sec serif">{esc(faq_heading)}</h2>
 {faq_html}
@@ -3047,7 +3052,7 @@ def string_art_tool():
 <section><h2>How thread length is calculated</h2><p>Each step is a straight chord between two pins. The estimate adds every chord in the calculated sequence and scales the total by the board diameter. The materials panel also shows 20% extra for tying, tensioning, and handling. It is an estimate: knots and the path around each nail add length that the straight-chord total does not model.</p></section>
 <section><h2>How the conversion works</h2><p>The sequence starts at the top pin. At each step, the solver checks the allowed chords from the current pin and chooses the one that most reduces weighted squared error between the target tone and the thread coverage. It avoids nearby pins and the most recently visited pins, and ties resolve to the lower pin number, so the same image and settings produce the same steps.</p></section>
 <section><h2>Questions</h2>{faq_html}</section>
-<p class="app-page-link"><a href="/apps/pinweave/">See Pinweave for iPhone</a></p>
+<p class="app-page-link"><a href="/templates/{heart_string_art.SLUG}/">Free printable heart pattern (PDF)</a> · <a href="/apps/pinweave/">See Pinweave for iPhone</a></p>
 <p class="fine">Also in {i18n_stringart.language_links("en")}</p>
 {more_tools(path)}'''
     desc = "Free online string art generator with a circular preview, materials estimate, and the first 50 numbered steps. Photos stay in your browser; no upload or sign-up."

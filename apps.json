@@ -5562,6 +5562,65 @@
         "Apiary",
         "Season"
       ]
+    },
+    "heart-string-art-pattern": {
+      "app": "pinweave",
+      "h1": "Free Printable Heart String Art Pattern with Numbers (PDF)",
+      "title": "Heart String Art Pattern — Free Printable PDF with Numbers",
+      "desc": "Free heart string art template with 48 numbered nails, the full thread order and a materials list. Real-size PDF for Letter or A4, no sign-up.",
+      "answer": "This free PDF has everything for one heart: a real-size template with 48 numbered nail positions, the order the thread goes in, and a materials list. The whole heart is a single thread, so there is nothing to cut or re-tie halfway. It fits one sheet of Letter or A4 paper.",
+      "columns": [
+        "Nail",
+        "Next nail"
+      ],
+      "col_widths": [
+        50,
+        50
+      ],
+      "pdf_fields": [
+        "Name",
+        "Date"
+      ],
+      "howto_heading": "How to make it",
+      "howto": [
+        "Print the first page at 100% and check that the 5 cm bar really measures 5 cm.",
+        "Tape the template to the board and drive a nail through each of the 48 dots. Leave them all standing at the same height.",
+        "Write a few of the numbers on the board, lightly in pencil, then tear the paper away. You can also leave the paper on until the thread is finished.",
+        "Tie the thread to nail 1 and follow the numbers. Go round the outside of each nail and keep the thread snug, but not so tight that the nails lean.",
+        "Finish with the lap round the edge, tie off at nail 1, and trim the tail. A dot of glue on the knot keeps it from slipping."
+      ],
+      "howto_names": [
+        "Print at full size",
+        "Nail the outline",
+        "Remove the paper",
+        "Follow the numbers",
+        "Tie off"
+      ],
+      "faq_heading": "Questions",
+      "faq": [
+        [
+          "Is this pattern really free?",
+          "Yes. Download it, print it and make as many as you like, including as gifts. There is no sign-up."
+        ],
+        [
+          "How much thread does it need?",
+          "The path is about 15 m long. Buy about 19 m (21 yd) to allow for wrapping each nail and for the tails."
+        ],
+        [
+          "Can I make it bigger?",
+          "Yes. Print the first page at a larger scale, for example 150% across several sheets, and use the same numbers. The thread length grows by the same factor, so 150% needs one and a half times as much."
+        ],
+        [
+          "What if I lose my place?",
+          "Look at the last nail you wrapped and the one before it, then find that pair in the list. Ticking off each row as you finish it makes this much easier."
+        ],
+        [
+          "Can I use two colors?",
+          "Yes. Use one color for the inside, tie off when you reach the lap round the edge, and start the second color there."
+        ]
+      ],
+      "cta_heading": "Next: string art from your own photo",
+      "cta_body": "Pinweave for iPhone turns a photo into a numbered plan like this one. Converting, every preview, the materials list and the first 50 steps are free. The rest of the steps and a real-size PDF are a one-time purchase."
     }
   }
 }

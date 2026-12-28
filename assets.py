@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """OG images (PNG via headless Chrome screenshot) + printable PDFs (Chrome print-to-pdf).
 No PIL/wkhtmltopdf dependency — one renderer for everything."""
+import heart_string_art
 import json, subprocess, pathlib, html as htmlmod, tempfile, shutil, sys
 
 ROOT = pathlib.Path(__file__).parent
@@ -32,6 +33,8 @@ h1{{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:74px;line-h
 </body></html>"""
 
 def pdf_html(slug):
+    if slug == heart_string_art.SLUG:
+        return heart_string_art.pdf_html()
     t = DATA["templates"][slug]; a = DATA["apps"][t["app"]]
     n = len(t["columns"])
     heads = "".join(f'<th style="width:{w}%">{esc(c)}</th>'
