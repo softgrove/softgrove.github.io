@@ -1,0 +1,11 @@
+global.ZineFold = require("../zine_fold_core.js"); const assert = require("assert"); require("../zine_maker.js"); const M = globalThis.ZineMaker;
+const s = M.slots(400, 200), at = (p) => s.find((q) => q.page === p);
+assert.deepEqual([...s.map((q) => q.page)].sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+assert.deepEqual([4, 3, 2, 1].map((p) => [at(p).x, at(p).y, at(p).turned]), [[0, 0, true], [100, 0, true], [200, 0, true], [300, 0, true]]);
+assert.deepEqual([5, 6, 7, 0].map((p) => [at(p).x, at(p).y, at(p).turned]), [[0, 100, false], [100, 100, false], [200, 100, false], [300, 100, false]]);
+const len = (t) => t.length;
+assert.deepEqual(M.lines("one two three", 7, len), ["one two", "three"]); assert.deepEqual(M.lines("abcdefghij", 4, len), ["abcd", "efgh", "ij"]);
+assert.deepEqual(M.lines("月の本です", 2, len), ["月の", "本で", "す"]); assert.deepEqual(M.lines("a\n\nb", 9, len), ["a", "", "b"]);
+const b = Buffer.from(M.pdf(new Uint8Array([255, 216, 255, 217]), 1, 1, [842, 595])), t = b.toString("latin1"), x = +t.match(/startxref\n(\d+)/)[1];
+assert.equal(t.slice(x, x + 4), "xref"); [...t.slice(x).matchAll(/(\d{10}) 00000 n/g)].forEach((m, i) => assert.ok(t.slice(+m[1]).startsWith(i + 1 + " 0 obj")));
+console.log("zine maker ok");

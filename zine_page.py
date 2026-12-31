@@ -13,6 +13,7 @@ STEPS = [
     ("Press and read", "Press it flat and turn the page."),
 ]
 FAQS = [
+    ("Are my photos uploaded?", "No. The page reads them on your device and makes the PDF there. Nothing is sent or saved, so download the PDF before you close the page."),
     ("Can I start with a blank sheet?", "Yes. Any rectangular sheet folds the same way. The printed one adds the fold lines, the cut line and the page names."),
     ("What paper works best?", "Ordinary printer paper. Card is hard to press flat once it is folded this many times."),
     ("How big is the finished zine?", "From A4, each page is about 74 × 105 mm. From US Letter, it is 2¾ × 4¼ inches."),
@@ -21,6 +22,7 @@ FAQS = [
 FONTS = "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Nunito+Sans:wght@400;600&display=swap"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link href="{FONTS}" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="{FONTS}" rel="stylesheet"></noscript>')
+PAGES = ["Front cover", "Page 1", "Page 2", "Page 3", "Page 4", "Page 5", "Page 6", "Back cover"]
 CSS = """
 :root{--red:#5A1830;--pink:#F2C9C0;--ink:#15121A;--didot:Didot,"Bodoni Moda","Times New Roman",serif}
 body{background:#fff;color:var(--ink);font:17px/1.5 "Avenir Next","Nunito Sans",sans-serif;-webkit-font-smoothing:antialiased}
@@ -57,6 +59,16 @@ body{background:#fff;color:var(--ink);font:17px/1.5 "Avenir Next","Nunito Sans",
 .print p{margin-top:22px;max-width:30em}.sheets{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
 .sheets a{display:block;font-weight:600;text-align:center;text-decoration:none}.sheets img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 14px 28px rgb(90 24 48/18%)}
 .sheets span{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:22px;background:var(--red);color:#fff}
+.make{background:var(--pink)}.make .in{padding-top:104px;padding-bottom:104px}.make .in>p{margin-top:18px;max-width:38em}
+.leaves{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}
+.leaf{position:relative;display:block;background:#fff;box-shadow:0 10px 22px rgb(90 24 48/14%);cursor:pointer}.leaf canvas{display:block;width:100%;height:auto}
+.leaf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.leaf:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.leaf span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:4px;pointer-events:none}.has .leaf span{display:none}
+.leaves .nm{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600}.zg .leaves .nm button{min-height:44px;min-width:44px;font-weight:400;text-decoration:underline;text-underline-offset:3px;color:var(--red)}
+.leaves textarea{display:block;width:100%;height:76px;padding:10px 12px;border:1px solid var(--red);border-radius:0;background:#fff;color:var(--ink);font:16px/1.4 "Avenir Next","Nunito Sans",sans-serif;resize:none}.leaves textarea::placeholder{color:#6d6068}
+.opts{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:36px;border:0;padding:0}.opts label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.opts input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:20px}.zg .acts .solid{margin:0;background:var(--red);color:#fff;padding:0 26px}.zg .acts .solid:disabled{background:#fff;color:#6d6068;cursor:default}.zg .acts [data-fold]{min-height:54px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:4px}.zg .acts [data-fold]:disabled{color:#5b4f57;text-decoration:none;cursor:default}
+.make .in>.say2{min-height:1.5em;margin-top:16px}
 .why{padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
 .why p{max-width:32em;font-size:19px}.why dl{grid-column:2;margin:0;border-top:1px solid var(--ink)}
 .why dt{font-weight:600;padding-top:22px}.why dd{margin:4px 0 0;padding-bottom:22px;border-bottom:1px solid var(--ink);max-width:none}
@@ -76,7 +88,7 @@ footer .wrap{max-width:1184px;padding-left:24px;padding-right:24px;display:flex;
 .ctl{order:5;position:static;grid-template-columns:1fr;margin-top:8px}.ctl .go{justify-content:space-between}
 .folding .lead{display:none}
 .steps{padding-top:72px;padding-bottom:80px}.steps ol{grid-template-columns:1fr;gap:44px;margin-top:32px}
-.print .in,.why{padding-top:72px;padding-bottom:76px}.sheets{gap:16px}.sheets span{margin-top:16px}
+.print .in,.why,.make .in{padding-top:72px;padding-bottom:76px}.leaves{grid-template-columns:1fr 1fr;gap:28px 16px;margin-top:32px}.sheets{gap:16px}.sheets span{margin-top:16px}
 .app .in{grid-template-columns:1fr;gap:24px;padding-top:64px;padding-bottom:68px}.app .badge-store{grid-column:1}.app img{width:92px;height:92px;border-radius:21px}}
 """
 
@@ -87,20 +99,27 @@ def page(b):
     faq = "".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in FAQS)
     sheets = "".join(f'<a href="/assets/zine/eight-page-zine-{k}.pdf"><img src="/assets/zine/sheet-{k}.webp" width="{w}" height="{h}" alt="Eight-page zine sheet with dashed fold lines and one red cut line" loading="lazy"><span>{n} (PDF)</span></a>'
                      for k, n, w, h in (("a4", "A4", 640, 453), ("letter", "US Letter", 640, 495)))
+    leaves = "".join(f'<li data-page="{i}"><label class="leaf"><canvas aria-hidden="true" width="360" height="509"></canvas><span>Add a photo</span><input type="file" accept="image/*" multiple aria-label="{n}: choose a photo"></label>'
+                     f'<div class="nm">{n}<button type="button" data-remove hidden aria-label="Remove the photo from {n.lower()}">Remove</button></div>'
+                     f'<textarea maxlength="160" aria-label="{n}: text" placeholder="{"Title" if i == 0 else "Text"}"></textarea></li>' for i, n in enumerate(PAGES))
     body = f"""<main class="zg">
 <section class="stage" data-zine aria-label="Fold the zine in 3D">
 <div class="zbar"><a class="name" href="/">Softgrove</a><a href="#print">Free A4 and Letter sheets</a></div>
 <canvas role="img" aria-label="One sheet of paper folding into an eight-page zine"></canvas><img class="still" src="/assets/zine/step-9.webp" width="640" height="480" alt="">
 <div class="words"><div class="hd" data-intro><h1>A small book, folded from one sheet</h1></div>
 <div class="now" data-now aria-live="polite" hidden><p class="count" data-count></p><p class="say" data-say></p></div>
-<p class="lead" data-lead>Fold along with the paper here. Drag it to see behind.</p><a class="solid" href="#print">Print a blank sheet</a></div>
+<p class="lead" data-lead>Fold along with the paper here. Drag it to see behind.</p><a class="solid" href="#make">Make your own zine</a></div>
 <div class="ctl"><input type="range" min="0" max="9" step="0.01" value="8.32" aria-label="Fold position"><div class="go"><button type="button" data-back>Back a fold</button><button type="button" data-next>Start folding</button></div></div>
 <script type="application/json" data-steps>{json.dumps([t for _, t in STEPS])}</script>
 </section>
+<section class="make" id="make" data-maker><div class="in"><h2>Make your own zine</h2><p>Put a photo, some text or both on each page. You get one sheet to print, with the top row already turned over. Choose several photos at once to fill the empty pages in order. Your photos stay on this device.</p>
+<ol class="leaves">{leaves}</ol>
+<div class="opts" role="group" aria-label="Paper and lines"><label><input type="radio" name="paper" value="a4" checked>A4</label><label><input type="radio" name="paper" value="letter">US Letter</label><label><input type="checkbox" data-guides checked>Print fold and cut lines</label></div>
+<div class="acts"><button type="button" class="solid" data-save disabled>Download the PDF</button><button type="button" data-fold disabled>See my zine fold in 3D</button></div><p class="say2" data-note role="status"></p></div></section>
 <section class="steps in" id="steps"><h2>How to fold an eight-page zine</h2><ol>{steps}</ol></section>
-<section class="print" id="print"><div class="in"><div><h2>Print a sheet and fold it now</h2><p>Print on one side, at 100%. Dashed lines are folds. The red line is the only cut.</p><p>Every page has its name on it, so you can draw or paste straight onto the sheet, then photocopy it.</p></div><div class="sheets">{sheets}</div></div></section>
+<section class="print" id="print"><div class="in"><div><h2>Or print a blank sheet</h2><p>Print on one side, at 100%. Dashed lines are folds. The red line is the only cut.</p><p>Every page has its name on it, so you can draw or paste straight onto the sheet, then photocopy it.</p></div><div class="sheets">{sheets}</div></div></section>
 <section class="why in"><h2>Why are four pages upside down?</h2><p>Pages 1 to 4 sit in the top row, on their heads. The long fold tips that row over the back, and they come out the right way up.</p><dl>{faq}</dl></section>
-<section class="app"><div class="in"><img src="/assets/zine/foldzine-icon.webp" width="240" height="240" alt="" loading="lazy"><div><h2>Want photos on the pages?</h2><p>Foldzine for iPhone puts your photos and text on all eight pages, turns the top row over for you and makes the sheet to print. You can print one zine for free. Pro is a one-time purchase that prints every zine you make.</p></div>{b.store_badge("6843214292", "Foldzine", "web_zine_fold")}</div></section>
+<section class="app"><div class="in"><img src="/assets/zine/foldzine-icon.webp" width="240" height="240" alt="" loading="lazy"><div><h2>Making it on your iPhone?</h2><p>This page forgets your zine when you close it. Foldzine keeps your zines on your iPhone, so you can come back and change a page before you print. You can print one zine for free. Pro is a one-time purchase that prints every zine you make.</p></div>{b.store_badge("6843214292", "Foldzine", "web_zine_fold")}</div></section>
 </main>"""
     url = b.ORIGIN + PATH
     ld = {"@context": "https://schema.org", "@graph": [
@@ -108,15 +127,15 @@ def page(b):
          "supply": [{"@type": "HowToSupply", "name": "One sheet of A4 or US Letter paper"}], "tool": [{"@type": "HowToTool", "name": "Scissors"}],
          "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": t, "image": f"{b.ORIGIN}/assets/zine/step-{i+1}.webp"} for i, (n, t) in enumerate(STEPS)]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}]}
-    head = "".join(f'<script src="/assets/{s}.js" defer></script>' for s in ("zine-fold-core", "zine-fold-view", "zine-guide"))
-    html = b.page("How to Fold a Zine: 3D Guide and Free Printable Sheet | Softgrove",
-                  "Fold one sheet of paper into an eight-page zine. Turn the paper in 3D, go one fold at a time, and print a free A4 or US Letter sheet with fold and cut lines.",
+    head = "".join(f'<script src="/assets/{s}.js" defer></script>' for s in ("zine-fold-core", "zine-fold-view", "zine-guide", "zine-maker"))
+    html = b.page("Zine Maker and Folding Guide: Free 8-Page Printable | Softgrove",
+                  "Add photos and text to an eight-page zine, download one A4 or US Letter sheet to print, and fold it step by step in 3D. Free, in your browser, no sign-up.",
                   PATH, body, ld, head, "/og/tools-how-to-fold-a-zine.png", font=FONT)
     # This page has its own top bar, and its styles come after the shared ones.
     html, n = re.subn(r'<header class="mast">.*?</header>\n', "", html, count=1, flags=re.S); assert n == 1
     return html.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
 
 def copy(root, out):
-    for f in ("zine_fold_core.js", "zine_fold_view.js", "zine_guide.js"):
+    for f in ("zine_fold_core.js", "zine_fold_view.js", "zine_guide.js", "zine_maker.js"):
         shutil.copyfile(root / f, out / f.replace("_", "-"))
     shutil.copytree(root / "assets" / "zine", out / "zine", dirs_exist_ok=True)

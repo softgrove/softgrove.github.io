@@ -1702,7 +1702,7 @@ def tool_ld(name, path, desc, category, faq_ld):
 TOOLS_INDEX = [
     # (path, title on hub, one-line, app key)
     ("/tools/string-art-generator/", "String art generator", "Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.", "pinweave"),
-    ("/tools/how-to-fold-a-zine/", "How to fold a zine", "Fold one sheet into an eight-page zine with a sheet you can turn in 3D, plus free A4 and Letter PDFs to print.", None),
+    ("/tools/how-to-fold-a-zine/", "Zine maker and folding guide", "Put photos and text on eight pages, download one sheet to print, and follow the folds in 3D. Free A4 and Letter PDFs.", None),
     ("/tools/fuel-cost-calculator/", "Fuel cost calculator", "Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.", "motorlog"),
     ("/tools/houseplant-watering-calculator/", "Houseplant watering calculator", "How often to water 25 common houseplants, with your next watering dates.", "plantlog"),
     ("/tools/sourdough-hydration-calculator/", "Sourdough hydration calculator", "Dough hydration with levain included, or the water to hit a target, plus salt.", "banneton"),

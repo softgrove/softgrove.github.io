@@ -41,7 +41,7 @@
   const $ = (s) => box.querySelector(s), canvas = $("canvas"), range = $("input[type=range]"), next = $("[data-next]"), back = $("[data-back]");
   const steps = JSON.parse($("[data-steps]").textContent), LAST = steps.length - 1;
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width:760px)");
-  let view, step = LAST, t = 0.32, folding = false, run = 0;
+  let view, step = LAST, t = 0.32, folding = false, run = 0, own = null;
 
   function draw() {
     if (view) { view.opt.zoom = folding ? 1 : small.matches ? 0.86 : 0.82; view.draw(step, t); }
@@ -81,7 +81,7 @@
   canvas.onpointerup = canvas.onpointercancel = () => { grab = null; };
 
   function mount() {
-    try { view = new ZineView(canvas, Object.assign({ art: art(), keep: false }, LOOK)); box.classList.add("ready"); }
+    try { view = new ZineView(canvas, Object.assign({ art: own || art(), keep: false }, LOOK)); box.classList.add("ready"); }
     catch (e) { view = null; box.classList.add("flat"); }
     if (view) view.yaw = 0.1;
     say(); size();
@@ -90,6 +90,7 @@
   canvas.addEventListener("webglcontextrestored", () => { const y = view && view.yaw; mount(); if (view) view.yaw = y; draw(); });
   mount();
   addEventListener("resize", size); if (window.ResizeObserver) new ResizeObserver(size).observe(canvas);
-  if (document.fonts) Promise.all(["104px " + D, "italic 42px " + D, "600 34px 'Nunito Sans'"].map((f) => document.fonts.load(f, "Moons 123"))).then(() => { if (view) { view.setArt(art()); draw(); } });
+  if (document.fonts) Promise.all(["104px " + D, "italic 42px " + D, "600 34px 'Nunito Sans'"].map((f) => document.fonts.load(f, "Moons 123"))).then(() => { if (view) { view.setArt(own || art()); draw(); } });
+  api.wear = (c) => { own = c; if (view) { view.setArt(c); draw(); } };
   api.play = play; api.set = (s, k) => { run++; step = s; t = k; folding = true; say(); draw(); };
 })();
