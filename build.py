@@ -25,7 +25,7 @@ DATA = json.loads((ROOT / "apps.json").read_text())
 DESCS = json.loads((ROOT / "_asc_descs.json").read_text())
 SITE = DATA["site"]
 ORIGIN = SITE["origin"]
-TODAY = "2026-12-27"  # set per release; hash-gate keeps unchanged pages stable
+TODAY = "2027-01-01"  # set per release; hash-gate keeps unchanged pages stable
 
 # ---------------------------------------------------------------- desc parsing
 def parse_desc(raw):
@@ -1699,8 +1699,10 @@ def tool_ld(name, path, desc, category, faq_ld):
          "publisher": {"@type": "Organization", "name": "Softgrove", "url": ORIGIN + "/"}},
         faq_ld]}
 
+CROSS_STITCH_PATH = "/tools/cross-stitch-pattern-generator/"
 TOOLS_INDEX = [
     # (path, title on hub, one-line, app key)
+    (CROSS_STITCH_PATH, "Cross stitch pattern generator", "Make a printable cross stitch chart from a photo, with hex colors, fabric sizes and estimated skeins.", None),
     ("/tools/string-art-generator/", "String art generator", "Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.", "pinweave"),
     ("/tools/how-to-fold-a-zine/", "Zine maker and folding guide", "Put photos and text on eight pages, download one sheet to print, and follow the folds in 3D. Free A4 and Letter PDFs.", None),
     ("/tools/fuel-cost-calculator/", "Fuel cost calculator", "Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.", "motorlog"),
@@ -1724,10 +1726,17 @@ TOOLS_INDEX = [
 ]
 
 def more_tools(current_path):
+    def related(path):
+        if current_path == CROSS_STITCH_PATH:
+            return path == "/tools/how-to-fold-a-zine/"
+        if path == CROSS_STITCH_PATH:
+            return current_path == "/tools/string-art-generator/"
+        return path not in (current_path, "/tools/string-art-generator/")
+
     items = "".join(
         f'<li><a href="{p}">{esc(t)}</a> — {esc(d)}</li>'
         for p, t, d, _ in TOOLS_INDEX
-        if p != current_path and (current_path == "/tools/string-art-generator/" or p != "/tools/string-art-generator/"))
+        if related(p))
     return f'<section><h2>More free tools</h2><ul class="sources" style="font-size:15px">{items}</ul><p class="fine" style="margin-top:12px"><a href="/tools/">All free tools</a> · <a href="/templates/">Free printable templates</a></p></section>'
 
 # ------------------------------------------------------------ 1. fuel cost (MotorLog)
@@ -2993,8 +3002,7 @@ syncPreset();run();
     body = tool_shell("combwise", "Free beekeeping tool", "Bee syrup calculator", "How much sugar to add to your water for 1:1 spring syrup or 2:1 fall syrup — the correct weight-based ratio, with a cup measure for convenience.", calculator, below)
     return page("Bee Syrup Calculator — 1:1 & 2:1 Sugar Syrup for Bees | Softgrove", desc, path, body, ld, f'<meta name="apple-itunes-app" content="app-id={a["id"]}">', "/og/tools-bee-syrup-calculator.png")
 
-def string_art_calculator():
-    return r'''
+PHOTO_TOOL_STYLE = r'''
 <style>
 .sa-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:start}
 .sa-preview-wrap{min-width:0}.sa-preview-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);background:#f4f1ea}
@@ -3005,7 +3013,10 @@ def string_art_calculator():
 .tool-hero .eyebrow,.sa-results>.eyebrow{font-size:12px}.badge-store small{font-size:12px}.tool-copy summary{min-height:44px;align-items:center}.sa-range-head label,.mast nav a{min-width:44px}.mast .wordmark,.mast nav a,footer a{display:inline-flex;align-items:center;min-height:44px}.mast .wordmark b{color:#2f6f6e}
 @media(max-width:720px){.sa-workspace{grid-template-columns:1fr}.sa-materials{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){.sa-steps{grid-template-columns:1fr}.sa-unit-row{grid-template-columns:minmax(0,1fr) 94px}.sa-materials{grid-template-columns:1fr!important}}
-</style>
+</style>'''
+
+def string_art_calculator():
+    return PHOTO_TOOL_STYLE + r'''
 <div class="sa-workspace">
 <div class="sa-preview-wrap">
 <canvas id="sa-preview" width="720" height="720" role="img" aria-label="Completed circular string art preview. Pin 1 is marked at the top."></canvas>
@@ -3063,6 +3074,66 @@ def string_art_tool():
             '<script src="/assets/string-art.js" defer></script>')
     return page("String Art Generator with Steps — Free Online Pattern Maker | Softgrove", desc, path, body, ld, head, "/og/tools-string-art-generator.png")
 
+def cross_stitch_tool():
+    path = CROSS_STITCH_PATH
+    calculator = PHOTO_TOOL_STYLE + r'''
+<div class="sa-workspace">
+<div class="sa-preview-wrap">
+<canvas id="xs-preview" width="720" height="720" role="img" aria-label="Cross stitch chart"></canvas>
+<p class="fine sa-source" id="xs-source">Built-in fox example</p>
+<div class="actions"><button id="xs-symbols" type="button" class="secondary" aria-pressed="false">Show symbols</button></div>
+</div>
+<div class="sa-controls">
+<div class="field"><label for="xs-photo">Photo</label><input id="xs-photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">JPEG, PNG, or WebP. The photo stays in this browser.</span></div>
+<div class="field"><div class="sa-range-head"><label for="xs-width">Width in stitches</label><output id="xs-width-value" for="xs-width">64</output></div><input id="xs-width" type="range" min="10" max="200" value="64"></div>
+<div class="field"><label for="xs-fabric">Fabric count</label><div class="sa-unit-row"><select id="xs-fabric"><option>11</option><option selected>14</option><option>16</option><option>18</option><option value="28">28 over 2</option></select><select id="xs-unit" aria-label="Size unit"><option>in</option><option>cm</option></select></div></div>
+<div class="field"><div class="sa-range-head"><label for="xs-colors">Maximum colors</label><output id="xs-colors-value" for="xs-colors">12</output></div><input id="xs-colors" type="range" min="2" max="40" value="12"></div>
+<div class="field"><div class="sa-range-head"><label for="xs-cleanup">Lone stitch cleanup</label><output id="xs-cleanup-value" for="xs-cleanup">2</output></div><input id="xs-cleanup" type="range" min="0" max="3" value="2"></div>
+</div>
+</div>
+<div class="sa-progress">
+<p id="xs-status" role="status" aria-live="polite">Making the example pattern…</p>
+<progress id="xs-progress" max="1" aria-label="Conversion progress"></progress>
+<div class="actions"><button id="xs-cancel" class="secondary" type="button" hidden>Stop conversion</button></div>
+<p id="xs-error" class="error" role="alert" aria-live="assertive"></p>
+</div>
+<div class="result sa-results">
+<span class="eyebrow">Materials</span>
+<dl class="sa-materials"><div><dt>Finished size</dt><dd id="xs-finished">—</dd></div><div><dt>Cloth to cut</dt><dd id="xs-cloth">—</dd></div><div><dt>Stitches</dt><dd id="xs-stitches">—</dd></div><div><dt>Estimated skeins</dt><dd id="xs-skeins">—</dd></div></dl>
+<div class="sa-step-head"><h3>Threads</h3><p class="fine" id="xs-total"></p></div>
+<ol id="xs-threads" class="sa-steps" aria-label="Thread colors, symbols, stitches and estimated skeins"></ol>
+<p class="sa-pro-note">Compare these hex colors with your thread samples. Screen colors can differ from real floss. The chart has no manufacturer numbers.</p>
+<div class="fields sa-controls">
+<div class="field"><label for="xs-paper">Paper</label><select id="xs-paper"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
+<div class="field"><label for="xs-print">PDF chart</label><select id="xs-print"><option value="color">Color</option><option value="mono">Black and white</option></select></div>
+</div>
+<div class="actions"><button id="xs-save" type="button" disabled>Download PDF</button></div>
+<p class="error" id="xs-pdf-error" role="alert"></p>
+</div>'''
+    faq_html, faq_ld = tool_faq([
+        ("Does my photo leave my device?", "No. Your browser converts the photo and creates the PDF on your device. You can use the example to try the settings first."),
+        ("Can I use a phone photo?", "Choose a JPEG, PNG, or WebP file. Export HEIC photos as JPEG or PNG first."),
+        ("How do I match the chart to thread I own?", "Compare the swatches with your thread samples in daylight. The hex codes describe screen colors. Real thread and printed colors can look different. The list does not include manufacturer numbers."),
+        ("Why are some squares empty?", "A square with less than half opacity on average stays bare. Leave that fabric unstitched. Opaque white areas count as stitches."),
+        ("Why are there fewer colors than I selected?", "The setting is a maximum. Similar shades can share a thread, and cleanup may remove the last stitch of a color."),
+        ("Is the whole pattern free?", "Yes. The PDF includes the thread list and every chart page, with a symbol for each color in both print modes."),
+    ])
+    below = f'''
+<section><h2>How to make a cross stitch pattern from a photo</h2><p>Choose a photo with a clear subject. Set the width in stitches and check the finished size for your fabric. Increase the width for finer details or reduce the color limit for fewer thread changes.</p><p>Turn on symbols to see which thread goes in each square. Each filled square represents one full cross stitch. The heavy lines divide the chart into blocks of ten.</p></section>
+<section><h2>Choosing fabric and cutting the cloth</h2><p>On 14-count fabric, 140 stitches span 10 inches. Stitching over two threads on 28-count fabric gives the same size. The cloth dimensions include 3 extra inches on each of the four sides for finishing.</p></section>
+<section><h2>Reading the printed chart</h2><p>Choose A4 or Letter and download the PDF. Find the center using the arrows along the top and left edges. Page A1 goes in the top left, B1 to its right and A2 below it. The pale strips repeat two rows or columns from the adjoining page. Stitch them only once.</p></section>
+<section><h2>How much floss to use</h2><p>Each estimate assumes two strands per stitch and allows 30% extra for tails and travel. It counts two diagonals on the front and two sides on the back, then rounds up each color to whole 8 m skeins of six-strand floss.</p></section>
+<section><h2>How lone stitch cleanup works</h2><p>Cleanup looks for stitches that share no color with any of their eight neighbors. Level 0 keeps them all. Levels 1 through 3 allow progressively larger color differences when borrowing a nearby shade. Check small details such as eyes before printing.</p></section>
+<section><h2>Questions</h2>{faq_html}</section>
+<p class="app-page-link"><a href="/tools/string-art-generator/">Make string art from the same photo</a> · <a href="/apps/pinweave/">See Pinweave for iPhone</a></p>
+{more_tools(path)}'''
+    desc = "Turn a photo into a free cross stitch pattern with a printable PDF, thread colors and fabric sizes. Your photo stays in your browser."
+    ld = tool_ld("Cross Stitch Pattern Generator", path, desc, "DesignApplication", faq_ld)
+    body = tool_shell("pinweave", "Free browser tool", "Cross stitch pattern generator", "Choose a photo to make a printable cross stitch chart with a thread list and fabric sizes. Your photo stays on your device.", calculator, below, "web_cross_stitch", "Try the same photo as string art", "Pinweave for iPhone turns your photo into a circular string art pattern with numbered pins and a thread path.")
+    head = ('<script src="/assets/cross-stitch-core.js" defer></script>'
+            '<script src="/assets/cross-stitch.js" defer></script>')
+    return page("Cross Stitch Pattern Generator from Photo — Free PDF", desc, path, body, ld, head, "/og/tools-cross-stitch-pattern-generator.png", font="")
+
 # ---------------------------------------------------------------- tools hub
 def tools_hub():
     cards = ""
@@ -3084,14 +3155,14 @@ def tools_hub():
 .tpl-card strong{{font-size:21px;font-weight:500;line-height:1.22}}.tpl-card>span:nth-child(3){{font-size:14px;color:var(--muted)}}
 </style>
 <main class="wrap">
-<header class="hub-hero"><p class="eyebrow">Free web tools</p><h1>Calculators that run in your browser</h1><p class="lede">Each one uses the same logic as the Softgrove app it comes from. No sign-up, nothing installed, nothing sent to a server.</p></header>
+<header class="hub-hero"><p class="eyebrow">Free web tools</p><h1>Calculators that run in your browser</h1><p class="lede">Make patterns, plan projects and calculate materials on your device. No sign-up or installation required.</p></header>
 <div class="tpl-grid">{cards}</div>
 <p class="fine" style="margin-top:40px">Looking for something printable instead? See the <a href="/templates/">free tracker templates</a>.</p>
 </main>"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free web tools", "url": ORIGIN + "/tools/",
           "publisher": {"@type": "Organization", "name": "Softgrove", "url": ORIGIN + "/"}}
     return page("Free Web Tools — String Art, Fuel Cost, Sourdough Hydration & More | Softgrove",
-                "Twenty free browser tools from Softgrove: string art patterns, zine folding, fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut lists, woodworking, pet care, sharpening, wallpaper, dough temperature, and bee syrup.",
+                f"{len(TOOLS_INDEX)} free browser tools from Softgrove: cross stitch and string art patterns, zine folding, fuel cost, houseplant watering, sourdough hydration, reef dosing, reading time, varroa mites, film reciprocity, kiln cost, cut lists, woodworking, pet care, sharpening, wallpaper, dough temperature, and bee syrup.",
                 "/tools/", body, ld, "", "/og/tools.png")
 
 def templates_hub():
@@ -3258,6 +3329,7 @@ def main():
              "/tools/kiln-firing-cost-calculator/": kiln_cost_tool(),
              "/tools/cut-list-optimizer/": cutlist_tool(),
              "/tools/": tools_hub(),
+             CROSS_STITCH_PATH: cross_stitch_tool(),
              "/tools/string-art-generator/": string_art_tool(),
              zine_page.PATH: zine_page.page(sys.modules[__name__]),
              "/tools/fuel-cost-calculator/": fuel_cost_tool(),
@@ -3297,7 +3369,8 @@ def main():
         f.write_text(content)
     assets_out = OUT / "assets"
     assets_out.mkdir(parents=True, exist_ok=True)
-    for filename in ("string_art_core.js", "string_art_worker.js", "string_art.js"):
+    for filename in ("string_art_core.js", "string_art_worker.js", "string_art.js",
+                     "cross_stitch_core.js", "cross_stitch_worker.js", "cross_stitch.js"):
         shutil.copyfile(ROOT / filename, assets_out / filename.replace("_", "-"))
     zine_page.copy(ROOT, assets_out)
     (OUT / "robots.txt").write_text(robots())

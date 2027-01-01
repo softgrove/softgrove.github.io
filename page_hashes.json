@@ -20,12 +20,16 @@
   "lastmod": "2026-12-27"
  },
  "/tools/": {
-  "hash": "2b351f83db0c5127",
-  "lastmod": "2026-12-27"
+  "hash": "6daed051a23de081",
+  "lastmod": "2027-01-01"
+ },
+ "/tools/cross-stitch-pattern-generator/": {
+  "hash": "26d6e9e52c466a5d",
+  "lastmod": "2027-01-01"
  },
  "/tools/string-art-generator/": {
-  "hash": "3dee6681af5f70dd",
-  "lastmod": "2026-12-27"
+  "hash": "e0f844a997d60acb",
+  "lastmod": "2027-01-01"
  },
  "/tools/how-to-fold-a-zine/": {
   "hash": "12afc1400a18100e",

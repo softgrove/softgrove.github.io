@@ -26,6 +26,7 @@
 - [Film Reciprocity Failure Calculator](https://softgrove.github.io/tools/reciprocity-calculator/): Reciprocity-corrected long exposure times for HP5 Plus, Tri-X, T-Max, Delta, Portra 400, Fomapan, and more.
 - [Kiln Firing Cost Calculator](https://softgrove.github.io/tools/kiln-firing-cost-calculator/): Electric kiln firing cost from kilowatts, Orton cone, ramp rate, and electricity rate; 49 Skutt/L&L presets or custom.
 - [Cut List Optimizer](https://softgrove.github.io/tools/cut-list-optimizer/): Guillotine cutting diagram, sheet count and yield from sheet and part dimensions in mm or inches, kerf-aware; no part limit.
+- [Cross stitch pattern generator](https://softgrove.github.io/tools/cross-stitch-pattern-generator/): Make a printable cross stitch chart from a photo, with hex colors, fabric sizes and estimated skeins.
 - [String art generator](https://softgrove.github.io/tools/string-art-generator/): Turn a photo into a circular string art preview, materials estimate, and the first 50 numbered steps — free in your browser.
 - [Zine maker and folding guide](https://softgrove.github.io/tools/how-to-fold-a-zine/): Put photos and text on eight pages, download one sheet to print, and follow the folds in 3D. Free A4 and Letter PDFs.
 - [Fuel cost calculator](https://softgrove.github.io/tools/fuel-cost-calculator/): Trip fuel cost and cost per mile from distance, economy, and pump price; MPG from two fill-ups.

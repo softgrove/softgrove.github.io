@@ -126,6 +126,7 @@ def main():
     jobs.append(("templates", "Tracker templates, free to print.", "PDF · no sign-up",
                  [DATA["apps"][t["app"]]["accent"] for t in DATA["templates"].values()]))
     tool_jobs = [
+        ("tools-cross-stitch-pattern-generator", "Cross stitch pattern generator", None),
         ("tools-string-art-generator", "String art generator with steps", "pinweave"),
         ("tools-reciprocity-calculator", "Film reciprocity failure calculator", "filmrecip"),
         ("tools-kiln-firing-cost-calculator", "Kiln firing cost calculator", "kilncost"),
